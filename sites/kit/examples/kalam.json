@@ -1,0 +1,44 @@
+{
+  "name": "Kalam Copy",
+  "networkName": "kalam",
+  "tagline": "SEO blog posts and website copy that sound like you.",
+  "about": "Kalam Copy is a fictional demo profile made with the Open Brief Kit. It shows how a freelance writer could present SEO blog writing and website copy to clients and to other sites' AI assistants. It does only writing.",
+  "services": [
+    {
+      "id": "seo-blog-writing",
+      "name": "SEO Blog Writing",
+      "summary": "Researched blog posts written around the search terms your clients use.",
+      "flagship": true,
+      "keywords": ["blog*", "article*", "seo", "search engine", "keyword research", "content writing"],
+      "tiers": [
+        {"name": "Single Post", "price_usd": 120, "includes": ["1 post of about 1,200 words", "Keyword brief", "1 revision"]},
+        {"name": "Monthly Four", "price_usd": 420, "includes": ["4 posts of about 1,200 words", "Keyword brief for each", "1 revision each"]}
+      ]
+    },
+    {
+      "id": "website-copy",
+      "name": "Website Copy",
+      "summary": "Clear words for the main pages of a new or refreshed website.",
+      "keywords": ["website copy", "web copy", "copywrit*", "landing page copy", "homepage copy", "about page", "page copy", "copy"],
+      "tiers": [
+        {"name": "Landing Page", "price_usd": 300, "includes": ["Copy for 1 page", "2 revisions"]},
+        {"name": "Five Pages", "price_usd": 900, "includes": ["Copy for up to 5 pages", "2 revisions per page"]}
+      ]
+    }
+  ],
+  "notIncluded": ["Website design or building", "Stock images", "Publishing the posts on your site"],
+  "waysToWork": [
+    {"label": "Direct agreement with the Kalam Copy team", "appliesTo": ["seo-blog-writing", "website-copy"], "note": "Request a discovery call on this page."}
+  ],
+  "cannotDo": [
+    "Software, apps or website building",
+    "Chatbots, AI agents or automation",
+    "Logos, branding or graphic design",
+    "Translation"
+  ],
+  "notListedKeywords": ["software", "app", "apps", "build*", "develop*", "chatbot*", "bot", "ai agent*", "agent", "assistant", "automat*", "whatsapp", "booking*", "logo*", "branding", "graphic design*", "translat*"],
+  "links": [],
+  "theme": {"primary": "#7a2e1f", "accent": "#9a3b24", "background": "#fffaf5", "mode": "light"},
+  "demo": true,
+  "allowedWriteCallers": ["http://localhost:8081"]
+}

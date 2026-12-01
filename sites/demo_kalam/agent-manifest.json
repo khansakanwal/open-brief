@@ -1,0 +1,81 @@
+{
+  "brand": "Kalam Copy (demo) AI Front Door",
+  "networks": [
+    {
+      "name": "kalam",
+      "front_man": "kalam_front_door",
+      "hocon": "./kalam.network.json",
+      "description": "Demo profile. Ask whether Kalam Copy can do your project: matching services, tiers and listed prices, what is not included, and a discovery call request.",
+      "tags": [
+        "agentified-website",
+        "open-brief",
+        "open-brief-kit",
+        "demo"
+      ],
+      "sample_queries": [
+        "What does Kalam Copy offer, and what are the listed prices?",
+        "Can you help with seo blog writing?",
+        "Do you also do this: software, apps or website building?",
+        "Can you give me 30% off?",
+        "I'd like to request a discovery call."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kalam",
+    "front_man": "kalam_front_door",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a2e1f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kalam",
+        "front_man": "kalam_front_door",
+        "aliases": [
+          "kalam",
+          "kalam_front_door"
+        ],
+        "url": "kalam"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_agency_profile",
+      "match_services",
+      "request_discovery_call"
+    ]
+  }
+}

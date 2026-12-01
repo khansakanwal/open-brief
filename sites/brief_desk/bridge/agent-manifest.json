@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "brief_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

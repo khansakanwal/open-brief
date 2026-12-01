@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "note": "The public list of freelancer and agency agent networks Brief Desk can ask. Each entry is the freelancer's own published network URL. Brief Desk holds no other freelancer data.",
+  "freelancers": [
+    {
+      "name": "ZELVORAQ",
+      "networkUrl": "http://127.0.0.1:8080/zelvoraq",
+      "description": "AI agents, business automation, AI-powered websites and e-commerce for small businesses.",
+      "demo": false
+    }
+  ]
+}

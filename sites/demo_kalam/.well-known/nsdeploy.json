@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kalam",
+      "front_man": "kalam_front_door",
+      "aliases": [
+        "kalam",
+        "kalam_front_door"
+      ],
+      "url": "kalam"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

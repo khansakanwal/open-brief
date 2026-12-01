@@ -1,0 +1,81 @@
+{
+  "brand": "Northpine Studio (demo) AI Front Door",
+  "networks": [
+    {
+      "name": "northpine",
+      "front_man": "northpine_front_door",
+      "hocon": "./northpine.network.json",
+      "description": "Demo profile. Ask whether Northpine Studio can do your project: matching services, tiers and listed prices, what is not included, and a discovery call request.",
+      "tags": [
+        "agentified-website",
+        "open-brief",
+        "open-brief-kit",
+        "demo"
+      ],
+      "sample_queries": [
+        "What does Northpine Studio offer, and what are the listed prices?",
+        "Can you help with logo design?",
+        "Do you also do this: software, apps or websites?",
+        "Can you give me 30% off?",
+        "I'd like to request a discovery call."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northpine",
+    "front_man": "northpine_front_door",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f5d50"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northpine",
+        "front_man": "northpine_front_door",
+        "aliases": [
+          "northpine",
+          "northpine_front_door"
+        ],
+        "url": "northpine"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_agency_profile",
+      "match_services",
+      "request_discovery_call"
+    ]
+  }
+}

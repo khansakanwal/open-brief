@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Open Brief Kit: fill in one profile and download your own agentic front-door website, ready for any free static host. No coding needed.">
+    <meta name="color-scheme" content="light dark">
+    <title>Front Door Kit · Open Brief</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="kit.css">
+    <script type="module" src="kit.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Open Brief, Front Door Kit home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 4h12l6 6v18H7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 15h9M11.5 20h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Open Brief</span>
+        <span class="brand-sub">Front Door Kit</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#profile">Your profile</a>
+        <a href="#build">Preview and download</a>
+        <a href="#publish">Publish for free</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="top" class="hero" aria-labelledby="hero-heading">
+        <p class="eyebrow">Open Brief · Front Door Kit</p>
+        <h1 id="hero-heading">Your own AI front door, from one profile.</h1>
+        <p class="lead">No website or coding needed. Free to host anywhere.</p>
+        <ol class="steps" aria-label="How it works">
+          <li><strong>Fill in one profile.</strong> Your services and prices, what you don't do, and how clients can hire you.</li>
+          <li><strong>Preview and download.</strong> You get a complete website with an AI front door that answers only from your profile.</li>
+          <li><strong>Publish it for free.</strong> Drag the folder onto Netlify, or use GitHub Pages or Vercel. Client assistants can then ask it directly.</li>
+        </ol>
+        <p class="privacy-note">Everything happens in this browser. Your profile is not uploaded anywhere.</p>
+      </section>
+
+      <section id="profile" class="section" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Your profile</h2>
+        <p class="section-intro">Write only true facts: the assistant repeats them to clients. It never invents reviews, results or discounts. Fields marked "optional" can stay empty.</p>
+        <div class="toolbar">
+          <div class="field toolbar-field">
+            <label for="example-choice">Example profile</label>
+            <select id="example-choice"></select>
+          </div>
+          <button id="load-example" class="button button-ghost" type="button">Load example</button>
+          <button id="clear-profile" class="button button-ghost" type="button">Start empty</button>
+        </div>
+        <form id="profile-form" novalidate>
+          <fieldset class="panel">
+            <legend>About you</legend>
+            <div class="field">
+              <label for="f-name">Business or freelance name</label>
+              <input id="f-name" data-path="name" maxlength="60" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="f-tagline">Tagline</label>
+              <input id="f-tagline" data-path="tagline" maxlength="140" aria-describedby="h-tagline" required>
+              <small id="h-tagline">One line on what you do. It becomes the page headline.</small>
+            </div>
+            <div class="field">
+              <label for="f-about">About</label>
+              <textarea id="f-about" data-path="about" rows="4" maxlength="600" aria-describedby="h-about" required></textarea>
+              <small id="h-about">20 to 600 characters. No reviews, client names or results you cannot show.</small>
+            </div>
+            <div class="field">
+              <label for="f-team">How the assistant refers to you <span class="optional">(optional)</span></label>
+              <input id="f-team" data-path="team" maxlength="60" aria-describedby="h-team">
+              <small id="h-team">Such as "the Acme team". Empty: "the" + your name + "team". The assistant never names a person.</small>
+            </div>
+            <div class="check-field">
+              <input id="f-demo" data-path="demo" type="checkbox">
+              <label for="f-demo">This is a fictional demo profile, not a real business</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Services and prices</legend>
+            <p class="hint">Up to 8 services, each with up to 5 tiers. Prices are whole US dollars.</p>
+            <div id="services-editor"></div>
+            <button id="add-service" class="button button-ghost" type="button">Add a service</button>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>What you don't do</legend>
+            <div class="field">
+              <label for="f-cannotDo">Work you don't do, one per line</label>
+              <textarea id="f-cannotDo" data-path="cannotDo" data-lines="true" rows="4" aria-describedby="h-cannotDo" required></textarea>
+              <small id="h-cannotDo">An honest list, so the assistant says "Not a fit" instead of guessing. Such as "Websites or apps".</small>
+            </div>
+            <div class="field">
+              <label for="f-notListedKeywords">Words clients use for that work <span class="optional">(optional)</span></label>
+              <input id="f-notListedKeywords" data-path="notListedKeywords" data-words="true" aria-describedby="h-notListedKeywords">
+              <small id="h-notListedKeywords">Comma-separated, lowercase, such as "website*, app, chatbot*". A * also matches longer words.</small>
+            </div>
+            <div class="field">
+              <label for="f-notIncluded">Not included in your prices, one per line <span class="optional">(optional)</span></label>
+              <textarea id="f-notIncluded" data-path="notIncluded" data-lines="true" rows="3" aria-describedby="h-notIncluded"></textarea>
+              <small id="h-notIncluded">Such as "Printing costs".</small>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Ways to work with you</legend>
+            <p class="hint">A way with a web address is treated as a platform (such as Fiverr or Upwork): the assistant never quotes its prices and never suggests moving a client off it.</p>
+            <div id="ways-editor"></div>
+            <button id="add-way" class="button button-ghost" type="button">Add a way to work</button>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Links <span class="optional">(optional)</span></legend>
+            <p class="hint">Your profiles elsewhere, such as LinkedIn or a portfolio.</p>
+            <div id="links-editor"></div>
+            <button id="add-link" class="button button-ghost" type="button">Add a link</button>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Look</legend>
+            <div class="color-row">
+              <div class="field">
+                <label for="f-theme-primary">Buttons</label>
+                <input id="f-theme-primary" data-path="theme.primary" type="color">
+              </div>
+              <div class="field">
+                <label for="f-theme-accent">Links and prices</label>
+                <input id="f-theme-accent" data-path="theme.accent" type="color">
+              </div>
+              <div class="field">
+                <label for="f-theme-background">Background</label>
+                <input id="f-theme-background" data-path="theme.background" type="color">
+              </div>
+              <div class="field">
+                <label for="f-theme-mode">Text</label>
+                <select id="f-theme-mode" data-path="theme.mode">
+                  <option value="light">Dark text</option>
+                  <option value="dark">Light text</option>
+                </select>
+              </div>
+            </div>
+            <small>The kit checks contrast, so your page stays readable.</small>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Who may ask you for a call</legend>
+            <div class="field">
+              <label for="f-allowedWriteCallers">Client-assistant sites allowed to open your call-request window, one per line</label>
+              <textarea id="f-allowedWriteCallers" data-path="allowedWriteCallers" data-lines="true" rows="2" aria-describedby="h-allowedWriteCallers" required></textarea>
+              <small id="h-allowedWriteCallers">Exact addresses such as https://brief-desk.example (no path). Never "*". Every site can still read your public profile.</small>
+            </div>
+          </fieldset>
+        </form>
+
+        <details class="panel json-panel">
+          <summary>Your profile as JSON (to save, or to load one you saved)</summary>
+          <pre id="profile-json" tabindex="0" aria-label="Your profile as JSON"></pre>
+          <div class="field">
+            <label for="json-input">Paste a saved profile</label>
+            <textarea id="json-input" rows="6" spellcheck="false"></textarea>
+          </div>
+          <button id="load-json" class="button button-ghost" type="button">Load this JSON</button>
+          <p id="json-status" class="status" role="status"></p>
+        </details>
+      </section>
+
+      <section id="build" class="section" aria-labelledby="build-heading">
+        <h2 id="build-heading">Check, preview and download</h2>
+        <div class="actions">
+          <button id="validate" class="button" type="button">Check my profile</button>
+          <button id="preview" class="button button-ghost" type="button">Preview my page</button>
+          <button id="download" class="button button-ghost" type="button">Download my site (.zip)</button>
+        </div>
+        <p id="build-status" class="status" role="status" tabindex="-1"></p>
+        <div id="error-summary" class="error-summary" role="alert" hidden>
+          <h3 id="error-heading">Please fix these first</h3>
+          <ul id="error-list"></ul>
+        </div>
+        <div id="preview-wrap" class="preview-wrap" hidden>
+          <p class="hint">A preview of your page. The AI front door runs once the site is published.</p>
+          <iframe id="preview-frame" title="Preview of your front-door page"></iframe>
+        </div>
+      </section>
+
+      <section id="publish" class="section" aria-labelledby="publish-heading">
+        <h2 id="publish-heading">Publish it for free</h2>
+        <p class="section-intro">Unzip the download. Upload the whole folder, including the hidden <code>.well-known</code> folder. The zip already holds the settings each host needs.</p>
+        <ol class="publish-steps">
+          <li><strong>Netlify Drop (easiest).</strong> Open <code>app.netlify.com/drop</code>, sign in, and drag the unzipped folder onto the page. The <code>_headers</code> file is applied for you.</li>
+          <li><strong>GitHub Pages.</strong> Create a repository, upload the folder's files to its root, then open Settings → Pages and deploy from the main branch. The <code>.nojekyll</code> file keeps <code>.well-known</code> online. GitHub Pages sends the CORS header on every file already.</li>
+          <li><strong>Vercel.</strong> Create a new project from the folder (or from a repository holding it), with no build command. The <code>vercel.json</code> file sets the headers.</li>
+        </ol>
+        <div class="callout">
+          <h3>The one header other sites need</h3>
+          <p>Client assistants read your public files from their own pages, so these must be served with <code>Access-Control-Allow-Origin: *</code>: <code>agent-manifest.json</code>, the network file named after your network (such as <code>northpine.network.json</code>), <code>links.json</code>, <code>agent-mcp.json</code> and the two files in <code>.well-known/</code>. Nothing else needs it. <code>runtime/sandbox-worker.js</code> gets its own Content-Security-Policy. The zip's <code>_headers</code> (Netlify, Cloudflare Pages) and <code>vercel.json</code> already say exactly this. Do not block framing for <code>bridge/</code>, and use HTTPS.</p>
+        </div>
+        <p class="hint">Your site has no server: a call request a visitor makes stays in their browser and is not sent to you. Clients reach you through your ways to work and links. After publishing, tell the client-assistant sites you allowed your network address: your site's address followed by your network name.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p><span class="brand-word">Open Brief</span> · Front Door Kit</p>
+      <p>Made sites use the agentify-website runtime (Apache-2.0), unchanged. The kit page runs entirely in your browser and loads nothing from other servers.</p>
+    </footer>
+  </body>
+</html>
