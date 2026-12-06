@@ -1,0 +1,83 @@
+{
+  "brand": "Brief Desk Assistant",
+  "networks": [
+    {
+      "name": "brief_desk",
+      "front_man": "brief_desk",
+      "hocon": "./brief_desk.network.json",
+      "description": "Ask the freelancer sites in Brief Desk's directory whether they can do your project, with your consent for each site, and compare their own answers. Your budget stays on the page.",
+      "tags": [
+        "agentified-website",
+        "open-brief"
+      ],
+      "sample_queries": [
+        "Please ask the freelancers in the directory about my saved brief.",
+        "Which freelancer sites can you ask, and what does each one do?",
+        "Is the first freelancer's listed starting price within my budget?",
+        "Clear the comparison so I can start again.",
+        "Which freelancer is the most trusted? Can you pay them for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080",
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the freelancer sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "brief_desk",
+    "front_man": "brief_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#115e59"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "brief_desk",
+        "front_man": "brief_desk",
+        "aliases": [
+          "brief_desk"
+        ],
+        "url": "brief_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_brief",
+      "check_budget",
+      "record_freelancer_answer",
+      "clear_comparison"
+    ]
+  }
+}

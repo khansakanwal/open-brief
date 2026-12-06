@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "brief_desk",
+      "front_man": "brief_desk",
+      "aliases": [
+        "brief_desk"
+      ],
+      "url": "brief_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

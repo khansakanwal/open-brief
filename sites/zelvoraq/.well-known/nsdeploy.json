@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "zelvoraq",
+      "front_man": "zelvoraq_front_door",
+      "aliases": [
+        "zelvoraq",
+        "zelvoraq_front_door"
+      ],
+      "url": "zelvoraq"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

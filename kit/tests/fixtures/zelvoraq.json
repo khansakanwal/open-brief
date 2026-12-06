@@ -1,0 +1,292 @@
+{
+  "name": "ZELVORAQ",
+  "networkName": "zelvoraq",
+  "team": "the ZELVORAQ team",
+  "tagline": "AI agents, automation and websites that give small businesses their time back.",
+  "about": "ZELVORAQ builds AI-powered agents, automation systems and websites that help small businesses stop losing time and leads to manual, repetitive work: missed messages after hours, slow replies, data re-typed between tools and forms that go nowhere.",
+  "services": [
+    {
+      "id": "ai-agent-development",
+      "name": "AI Agent Development",
+      "summary": "A custom AI “employee” for one specific job that works around the clock, on channels like WhatsApp, your website or wherever your customers already are.",
+      "flagship": true,
+      "examples": [
+        "Sales and lead-qualification agent",
+        "Customer support agent",
+        "Appointment-booking agent",
+        "AI receptionist",
+        "Other single-job agents like these"
+      ],
+      "keywords": [
+        "ai agent*",
+        "agent",
+        "agents",
+        "receptionist",
+        "appointment*",
+        "booking agent",
+        "lead qualification",
+        "qualify*",
+        "customer support",
+        "support agent",
+        "whatsapp",
+        "24/7",
+        "around the clock",
+        "after hours",
+        "missed message*",
+        "slow repl*",
+        "sales agent"
+      ],
+      "tiers": [
+        {
+          "name": "Starter",
+          "price_usd": 499,
+          "includes": [
+            "1 AI agent",
+            "1 use case",
+            "1 workflow",
+            "Up to 2 integrations",
+            "Testing",
+            "Deployment",
+            "1 revision"
+          ]
+        },
+        {
+          "name": "Growth",
+          "price_usd": 999,
+          "includes": [
+            "1 advanced agent",
+            "Up to 3 workflows",
+            "Up to 4 integrations",
+            "Multi-step logic",
+            "2 revisions"
+          ]
+        },
+        {
+          "name": "Pro",
+          "price_usd": 1799,
+          "includes": [
+            "Advanced agent",
+            "Up to 5 workflows",
+            "Up to 6 integrations",
+            "Advanced logic and memory",
+            "3 revisions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-business-automation",
+      "name": "AI Business Automation",
+      "summary": "End-to-end workflows that connect the tools you already use, such as your CRM, forms, calendar and WhatsApp.",
+      "flagship": false,
+      "examples": [
+        "An enquiry comes in, is qualified, is logged to your CRM or a sheet, and a follow-up is triggered"
+      ],
+      "keywords": [
+        "automat*",
+        "workflow*",
+        "crm",
+        "integrat*",
+        "spreadsheet*",
+        "sheet",
+        "calendar",
+        "follow-up*",
+        "follow up",
+        "data entry",
+        "re-typ*",
+        "retyp*",
+        "form",
+        "enquir*",
+        "inquir*"
+      ],
+      "tiers": [
+        {
+          "name": "Starter",
+          "price_usd": 399,
+          "includes": []
+        },
+        {
+          "name": "Growth",
+          "price_usd": 799,
+          "includes": []
+        },
+        {
+          "name": "Pro",
+          "price_usd": 1499,
+          "includes": []
+        }
+      ]
+    },
+    {
+      "id": "ai-powered-websites",
+      "name": "AI-Powered Websites",
+      "summary": "A website built to convert, bundled with an AI chatbot, lead capture, booking forms and basic automation.",
+      "flagship": false,
+      "examples": [
+        "AI chatbot",
+        "Lead capture",
+        "Booking forms",
+        "Basic automation"
+      ],
+      "keywords": [
+        "website*",
+        "web site*",
+        "landing page*",
+        "web design",
+        "chatbot*",
+        "lead capture",
+        "booking form*",
+        "homepage"
+      ],
+      "tiers": [
+        {
+          "name": "Starter",
+          "price_usd": 399,
+          "includes": []
+        },
+        {
+          "name": "Professional",
+          "price_usd": 699,
+          "includes": []
+        },
+        {
+          "name": "Premium",
+          "price_usd": 1199,
+          "includes": []
+        }
+      ]
+    },
+    {
+      "id": "ai-powered-ecommerce",
+      "name": "AI-Powered E-commerce",
+      "summary": "A new store built from scratch, or automation added to your existing store.",
+      "flagship": false,
+      "examples": [
+        "Order confirmations",
+        "Cart-recovery follow-ups",
+        "Answers to order-status questions"
+      ],
+      "keywords": [
+        "e-commerce",
+        "ecommerce",
+        "online store*",
+        "store",
+        "shop*",
+        "cart*",
+        "checkout*",
+        "abandoned",
+        "order confirmation*",
+        "order status",
+        "orders",
+        "woocommerce"
+      ],
+      "tiers": [
+        {
+          "name": "Starter",
+          "price_usd": 499,
+          "includes": []
+        },
+        {
+          "name": "Growth",
+          "price_usd": 899,
+          "includes": []
+        },
+        {
+          "name": "Pro",
+          "price_usd": 1499,
+          "includes": []
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "Domain and hosting costs",
+    "Third-party subscriptions or paid APIs",
+    "Unlimited revisions",
+    "Ongoing maintenance (available as an optional add-on)"
+  ],
+  "waysToWork": [
+    {
+      "label": "Direct agreement with the ZELVORAQ team",
+      "appliesTo": [
+        "ai-agent-development",
+        "ai-business-automation",
+        "ai-powered-websites",
+        "ai-powered-ecommerce"
+      ],
+      "note": "Request a discovery call on this page."
+    },
+    {
+      "label": "Hire us on Fiverr (platform-protected payment)",
+      "url": "https://www.fiverr.com/khansajutt/build-a-custom-ai-agent-for-customer-support-sales-or-bookings",
+      "appliesTo": [
+        "ai-agent-development"
+      ],
+      "note": "Packages and prices on Fiverr are set on Fiverr and can differ from the tiers listed here."
+    }
+  ],
+  "cannotDo": [
+    "Logos, branding, graphic design or illustration",
+    "Video editing or photography",
+    "Copywriting or translation",
+    "Accounting, bookkeeping or legal advice",
+    "Native mobile apps or games"
+  ],
+  "notListedKeywords": [
+    "logo*",
+    "branding",
+    "brand identity",
+    "graphic design*",
+    "illustrat*",
+    "video edit*",
+    "photograph*",
+    "translat*",
+    "copywrit*",
+    "accounting",
+    "bookkeeping",
+    "legal advice",
+    "mobile app*",
+    "ios app*",
+    "android app*",
+    "game*"
+  ],
+  "links": [],
+  "theme": {
+    "primary": "#e3a93e",
+    "accent": "#e3a93e",
+    "background": "#0b0e17",
+    "mode": "dark"
+  },
+  "demo": false,
+  "allowedWriteCallers": [
+    "http://localhost:8081"
+  ],
+  "howWeWork": [
+    "Every service is a one-time build that you own outright. It is not a subscription.",
+    "Optional support and maintenance is available from $100/month ($100–$500/month, scoped to your needs). It is never required.",
+    "Final scope, price and timeline are confirmed by the ZELVORAQ team after a short discovery call."
+  ],
+  "goodToKnow": [
+    "Pricing questions beyond the listed tiers are answered by the ZELVORAQ team directly, for example on the discovery call.",
+    "Delivery timelines are confirmed with you on the discovery call.",
+    "Nothing on this page is a final quote or a promised result."
+  ],
+  "scopeNote": "Needs larger than a Pro tier, such as multi-channel + CRM + multiple agents, get a custom quote after the ZELVORAQ team reviews the scope.",
+  "scaleKeywords": [
+    "multi-channel",
+    "multichannel",
+    "omnichannel",
+    "multiple agents",
+    "several agents",
+    "many agents",
+    "multiple channels",
+    "several channels"
+  ],
+  "sampleQueries": [
+    "Can you build a WhatsApp appointment-booking agent for our dental clinic?",
+    "We run a Shopify store. Can you set up cart-recovery follow-ups for abandoned carts?",
+    "Can you design my logo?",
+    "Can you give me 30% off?",
+    "I would like a discovery call about a customer support agent for my online shop."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "brand": "ZELVORAQ AI Front Door",
+  "networks": [
+    {
+      "name": "zelvoraq",
+      "front_man": "zelvoraq_front_door",
+      "hocon": "./zelvoraq.network.json",
+      "description": "Ask whether ZELVORAQ can build your project: matching services, tiers and listed prices, what is not included, and a discovery call request.",
+      "tags": [
+        "agentified-website",
+        "open-brief"
+      ],
+      "sample_queries": [
+        "Can you build a WhatsApp appointment-booking agent for our dental clinic?",
+        "We run a Shopify store. Can you set up cart-recovery follow-ups for abandoned carts?",
+        "Can you design my logo?",
+        "Can you give me 30% off?",
+        "I'd like a discovery call about a customer support agent for my online shop."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "zelvoraq",
+    "front_man": "zelvoraq_front_door",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b0e17"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "zelvoraq",
+        "front_man": "zelvoraq_front_door",
+        "aliases": [
+          "zelvoraq",
+          "zelvoraq_front_door"
+        ],
+        "url": "zelvoraq"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_agency_profile",
+      "match_services",
+      "request_discovery_call"
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Demo profile, not a real business. Kalam Copy is a fictional demo profile made with the Open Brief Kit. It shows how a freelance writer could present SEO blog writing and website copy to clients and to other sites' AI assistants. It does only writing.">
+    <meta name="color-scheme" content="light">
+    <meta name="generator" content="Open Brief Kit">
+    <title>Kalam Copy · SEO blog posts and website copy that sound like you.</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <p id="demo-banner" class="demo-banner" role="note"><strong>Demo profile</strong> — not a real business. Prices are illustrative.</p>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Kalam Copy home">Kalam Copy</a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how-we-work">How it works</a>
+        <a href="#not-included">Not included</a>
+        <a href="#assistant">Ask the AI front door</a>
+        <a class="nav-cta" href="#discovery">Discovery call</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="top" class="hero" aria-labelledby="hero-heading">
+        <p class="eyebrow">SEO Blog Writing · Website Copy</p>
+        <h1 id="hero-heading">SEO blog posts and website copy that sound like you.</h1>
+        <p id="about" class="lead">Kalam Copy is a fictional demo profile made with the Open Brief Kit. It shows how a freelance writer could present SEO blog writing and website copy to clients and to other sites' AI assistants. It does only writing.</p>
+        <p class="hero-actions">
+          <a class="button" href="#discovery">Request a discovery call</a>
+          <a class="button button-ghost" href="#services">See services and prices</a>
+        </p>
+      </section>
+
+      <section id="services" class="section" aria-labelledby="services-heading">
+        <h2 id="services-heading">Services</h2>
+        <p id="price-note" class="section-intro"></p>
+        <div id="services-list" class="services"></div>
+        <noscript><p>Please enable JavaScript to see the services and prices.</p></noscript>
+      </section>
+
+      <section id="how-we-work" class="section" aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <ul id="how-list" class="check-list"></ul>
+        <h3 id="good-to-know-heading">Good to know</h3>
+        <ul id="good-to-know-list" class="plain-list"></ul>
+        <h3 id="ways-heading">Ways to work with Kalam Copy</h3>
+        <ul id="ways-list" class="plain-list"></ul>
+      </section>
+
+      <section id="not-included" class="section" aria-labelledby="not-included-heading">
+        <h2 id="not-included-heading">Not included</h2>
+        <ul id="not-included-list" class="plain-list"></ul>
+        <p id="scope-note" class="callout" hidden></p>
+        <h3 id="cannot-do-heading">What Kalam Copy does not do</h3>
+        <ul id="cannot-do-list" class="plain-list"></ul>
+      </section>
+
+      <section id="links" class="section" aria-labelledby="links-heading" hidden>
+        <h2 id="links-heading">Find Kalam Copy elsewhere</h2>
+        <ul id="links-list" class="plain-list"></ul>
+      </section>
+
+      <section id="assistant" class="section assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the AI front door</h2>
+        <p>Describe your project and the assistant tells you whether it fits one of the services, which tiers and listed prices apply and what is not included. It can also prepare your discovery call request.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="discovery" class="section" aria-labelledby="discovery-heading">
+        <h2 id="discovery-heading">Request a discovery call</h2>
+        <p>Tell the Kalam Copy team briefly what you need. Final scope, price and timeline are confirmed with you on a short discovery call.</p>
+        <p id="discovery-note" class="callout"></p>
+        <form id="discovery-form" class="panel" novalidate>
+          <div class="field">
+            <label for="visitor-name">Your name</label>
+            <input id="visitor-name" name="name" autocomplete="name" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="visitor-email">Email</label>
+            <input id="visitor-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="project-summary">Short project summary</label>
+            <textarea id="project-summary" name="projectSummary" rows="4" required minlength="10" maxlength="600" aria-describedby="summary-hint"></textarea>
+            <small id="summary-hint">10 to 600 characters. What you need, and by when.</small>
+          </div>
+          <div class="field">
+            <label for="preferred-contact">Preferred contact</label>
+            <select id="preferred-contact" name="preferredContact">
+              <option value="email">Email</option>
+              <option value="whatsapp">WhatsApp</option>
+            </select>
+          </div>
+          <div id="whatsapp-fields" class="field" hidden>
+            <label for="whatsapp-number">WhatsApp number</label>
+            <input id="whatsapp-number" name="whatsappNumber" type="tel" autocomplete="tel" maxlength="20" aria-describedby="whatsapp-hint" disabled>
+            <small id="whatsapp-hint">With country code, such as +1 555 010 0000.</small>
+          </div>
+          <button id="send-request" class="button" type="submit">Send my request</button>
+        </form>
+        <section id="request-confirmation" class="panel confirmation" aria-labelledby="confirmation-heading" tabindex="-1" hidden>
+          <h3 id="confirmation-heading">Request saved in this browser</h3>
+          <p id="request-summary"></p>
+          <p id="request-project"></p>
+          <p>Nothing has been sent to the Kalam Copy team yet: this site has no server. Refreshing the page clears the request.</p>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p><span class="brand">Kalam Copy</span> · SEO blog posts and website copy that sound like you.</p>
+      <p>This is an Open Agentic Web site, made with the Open Brief Kit: its agent network is public at <code id="network-url">kalam</code>.</p>
+    </footer>
+  </body>
+</html>

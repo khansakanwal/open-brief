@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "northpine",
+      "front_man": "northpine_front_door",
+      "aliases": [
+        "northpine",
+        "northpine_front_door"
+      ],
+      "url": "northpine"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

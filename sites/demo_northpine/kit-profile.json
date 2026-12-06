@@ -1,0 +1,133 @@
+{
+  "name": "Northpine Studio",
+  "networkName": "northpine",
+  "tagline": "Logos and brand identity for small businesses, built to last.",
+  "about": "Northpine Studio is a fictional demo profile made with the Open Brief Kit. It shows how a logo and brand identity designer could present their work to clients and to other sites' AI assistants. It does only logo and brand identity design.",
+  "services": [
+    {
+      "id": "logo-design",
+      "name": "Logo Design",
+      "summary": "A custom logo for a new or growing business, delivered as print and web files.",
+      "flagship": true,
+      "keywords": [
+        "logo*",
+        "logotype",
+        "wordmark",
+        "brand mark",
+        "emblem"
+      ],
+      "tiers": [
+        {
+          "name": "Essential",
+          "price_usd": 250,
+          "includes": [
+            "2 logo concepts",
+            "2 revision rounds",
+            "Web and print files"
+          ]
+        },
+        {
+          "name": "Signature",
+          "price_usd": 450,
+          "includes": [
+            "4 logo concepts",
+            "3 revision rounds",
+            "Web and print files",
+            "Black and white versions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand-identity",
+      "name": "Brand Identity",
+      "summary": "A visual identity around your logo: colours, type and simple usage rules.",
+      "keywords": [
+        "brand identity",
+        "branding",
+        "visual identity",
+        "brand guide*",
+        "style guide*",
+        "colour palette",
+        "color palette",
+        "rebrand*"
+      ],
+      "tiers": [
+        {
+          "name": "Starter Kit",
+          "price_usd": 700,
+          "includes": [
+            "Logo from the Signature tier",
+            "Colour palette",
+            "Type pairing",
+            "One-page brand guide"
+          ]
+        },
+        {
+          "name": "Full Identity",
+          "price_usd": 1200,
+          "includes": [
+            "Logo from the Signature tier",
+            "Colour palette",
+            "Type pairing",
+            "Brand guide",
+            "Business card and social media templates"
+          ]
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "Printing costs",
+    "Font licences for paid typefaces",
+    "Trademark searches or registration"
+  ],
+  "waysToWork": [
+    {
+      "label": "Direct agreement with the Northpine Studio team",
+      "appliesTo": [
+        "logo-design",
+        "brand-identity"
+      ],
+      "note": "Request a discovery call on this page."
+    }
+  ],
+  "cannotDo": [
+    "Software, apps or websites",
+    "Chatbots, AI agents or automation",
+    "Copywriting or SEO",
+    "Video, animation or photography"
+  ],
+  "notListedKeywords": [
+    "software",
+    "app",
+    "apps",
+    "website*",
+    "web site*",
+    "chatbot*",
+    "bot",
+    "ai agent*",
+    "agent",
+    "assistant",
+    "automat*",
+    "whatsapp",
+    "booking*",
+    "copywrit*",
+    "seo",
+    "blog*",
+    "video*",
+    "animation*",
+    "photograph*"
+  ],
+  "links": [],
+  "theme": {
+    "primary": "#2f5d50",
+    "accent": "#2f5d50",
+    "background": "#f7f5f0",
+    "mode": "light"
+  },
+  "demo": true,
+  "allowedWriteCallers": [
+    "http://localhost:8081"
+  ]
+}

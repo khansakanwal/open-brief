@@ -1,0 +1,378 @@
+/* Brief Desk by Open Brief. System fonts only; nothing loads from other servers.
+   Palette: deep pine teal on a cool paper white, with plain verdict colours.
+   Light theme by default, dark theme when the visitor's system asks for it. */
+:root {
+  color-scheme: light dark;
+  --paper: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #16232a;
+  --muted: #4a5a61;
+  --line: #d2ddda;
+  --teal: #115e59;
+  --teal-strong: #0b4541;
+  --teal-soft: #e1eeeb;
+  --button-bg: #115e59;
+  --button-fg: #ffffff;
+  --button-hover: #0b4541;
+  --focus: #115e59;
+  --good-bg: #dcefe2;
+  --good-fg: #14532d;
+  --partial-bg: #fbecc8;
+  --partial-fg: #6b3a0f;
+  --no-bg: #f6dcdc;
+  --no-fg: #7f1d1d;
+  --neutral-bg: #e5eaec;
+  --neutral-fg: #334047;
+  --reach-bg: #e7e3f3;
+  --reach-fg: #3f3470;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1719;
+    --surface: #152225;
+    --ink: #e3ecea;
+    --muted: #a7b7b5;
+    --line: #2b3d40;
+    --teal: #7cc7bf;
+    --teal-strong: #a6dcd5;
+    --teal-soft: #17302f;
+    --button-bg: #7cc7bf;
+    --button-fg: #06201e;
+    --button-hover: #a6dcd5;
+    --focus: #7cc7bf;
+    --good-bg: #173a25;
+    --good-fg: #b9e6c6;
+    --partial-bg: #3b2d0f;
+    --partial-fg: #f3d58a;
+    --no-bg: #421b1b;
+    --no-fg: #f4b6b6;
+    --neutral-bg: #253236;
+    --neutral-fg: #d0d9dc;
+    --reach-bg: #2a2544;
+    --reach-fg: #d2c9f4;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--teal-strong); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+code { font: 0.88em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+
+.skip-link { position: absolute; left: 16px; top: -48px; padding: 8px 14px; background: var(--surface); color: var(--ink); border-radius: 8px; z-index: 10; }
+.skip-link:focus { top: 12px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 1.2rem/1 var(--serif); }
+.brand-mark { width: 28px; height: 28px; color: var(--teal); }
+.brand-sub { font: 600 0.78rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.site-header nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 6px 0; }
+.site-header nav a:hover { color: var(--teal); }
+
+main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* Hero */
+.hero { padding: 40px 0 28px; }
+.eyebrow { margin: 0 0 10px; color: var(--teal); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero h1 { margin: 0; max-width: 20ch; font: 700 clamp(2rem, 6vw, 3.4rem)/1.1 var(--serif); letter-spacing: -0.01em; }
+.lead { margin: 14px 0 0; font: 600 clamp(1.15rem, 2.6vw, 1.45rem)/1.4 var(--serif); color: var(--teal); }
+.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 28px 0 0; padding: 0; }
+.steps li { counter-increment: step; position: relative; padding: 16px 16px 16px 56px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
+.steps li::before { content: counter(step); position: absolute; left: 16px; top: 15px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+.steps strong { display: block; color: var(--ink); }
+
+/* Sections */
+.section { padding: 32px 0; border-top: 1px solid var(--line); }
+.section h2 { margin: 0 0 8px; font: 700 clamp(1.5rem, 3.6vw, 2rem)/1.2 var(--serif); }
+.section-intro { margin: 0 0 18px; color: var(--muted); max-width: 70ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+
+/* Brief form */
+.field { margin-bottom: 18px; min-width: 0; }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 18px; }
+/* :where(:not(#agent-app *)) keeps these site rules off the assistant's own controls, without adding specificity. */
+label:where(:not(#agent-app *)) { display: block; margin-bottom: 6px; font-weight: 650; }
+.optional { font-weight: 400; color: var(--muted); }
+input:where(:not(#agent-app *)), textarea:where(:not(#agent-app *)) {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+textarea:where(:not(#agent-app *)) { resize: vertical; min-height: 120px; }
+input:where(:not(#agent-app *)):focus, textarea:where(:not(#agent-app *)):focus { border-color: var(--teal); }
+small:where(:not(#agent-app *)) { display: block; margin-top: 6px; color: var(--muted); font-size: 0.88rem; }
+.privacy-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--teal-soft);
+  color: var(--ink);
+  border-radius: 10px;
+  font-weight: 600;
+}
+.privacy-note::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; background: var(--teal); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V8a4 4 0 1 0-8 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V8a4 4 0 1 0-8 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.status { margin: 14px 0 0; color: var(--muted); }
+.status:empty { display: none; }
+
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  font: 700 1rem/1.2 var(--sans);
+  color: var(--button-fg);
+  background: var(--button-bg);
+  border: 2px solid var(--button-bg);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--button-hover); border-color: var(--button-hover); color: var(--button-fg); }
+.button-ghost { background: transparent; color: var(--teal); border-color: var(--line); }
+.button-ghost:hover { background: var(--teal-soft); color: var(--teal-strong); border-color: var(--teal); }
+.button:disabled { opacity: 0.5; cursor: default; }
+.button-ghost:disabled:hover { background: transparent; color: var(--teal); border-color: var(--line); }
+
+/* Directory */
+.directory { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 0; padding: 0; }
+.freelancer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.freelancer h3 { margin: 0 0 6px; font: 700 1.25rem/1.3 var(--serif); }
+.freelancer p { margin: 0 0 10px; }
+.freelancer .network { color: var(--muted); font-size: 0.9rem; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--neutral-bg); color: var(--neutral-fg); font: 700 0.72rem/1.5 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; vertical-align: middle; }
+
+/* Comparison */
+.empty { padding: 18px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+.table-wrap { overflow-x: auto; margin-bottom: 16px; }
+table:where(:not(#agent-app *)) { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 0.95rem; }
+th:where(:not(#agent-app *)), td:where(:not(#agent-app *)) { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+#comparison-table thead th { font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--teal-soft); }
+#comparison-table tbody tr:last-child > * { border-bottom: 0; }
+#comparison-table tbody th { font: 700 1.05rem/1.3 var(--serif); }
+.verdict { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.verdict-good { background: var(--good-bg); color: var(--good-fg); }
+.verdict-partial { background: var(--partial-bg); color: var(--partial-fg); }
+.verdict-no { background: var(--no-bg); color: var(--no-fg); }
+.verdict-not-asked { background: var(--neutral-bg); color: var(--neutral-fg); }
+.verdict-unreachable { background: var(--reach-bg); color: var(--reach-fg); }
+
+/* Footer */
+.site-footer { max-width: 1120px; margin: 24px auto 0; padding: 24px 16px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+.site-footer p { margin: 0 0 8px; }
+.brand-word { font: 700 1rem var(--serif); color: var(--ink); }
+
+/* Phones: the comparison table becomes one card per freelancer. */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero { padding-top: 24px; }
+  .site-header nav { width: 100%; }
+  #comparison-table, #comparison-table thead, #comparison-table tbody, #comparison-table tr, #comparison-table th, #comparison-table td { display: block; }
+  #comparison-table { border: 0; background: transparent; }
+  #comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #comparison-table tbody tr { margin-bottom: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  #comparison-table tbody th { background: var(--teal-soft); border-radius: var(--radius) var(--radius) 0 0; }
+  #comparison-table tbody td { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; }
+  #comparison-table tbody td > .verdict { justify-self: start; }
+  #comparison-table tbody td::before { content: attr(data-label); font-weight: 700; color: var(--muted); font-size: 0.85rem; }
+  #comparison-table tbody tr > :last-child { border-bottom: 0; }
+}
+
+/* ---------------------------------------------------------------------------------
+   Assistant (from the agentify-website skill's templates/assistant.css).
+   The runtime draws many of its surfaces in white, so the assistant is a light card in
+   both themes. White text sits on --ns-primary (pine teal, about 7.6:1) and
+   --ns-accent (deep slate teal, about 9.6:1).
+   --------------------------------------------------------------------------------- */
+.assistant { margin-top: 0; }
+
+#agent-app {
+  --ns-font: var(--sans);
+  --ns-bg: #ffffff;
+  --ns-fg: #16232a;
+  --ns-primary: #115e59;
+  --ns-accent: #0b4541;
+  --ns-border: #cbd8d5;
+  --ns-panelbg: #f4f8f7;
+  --ns-msgbg: #e9f1ef;
+  --ns-muted: #4a5a61;
+  /* The runtime's own controls are drawn for a light surface, also in the dark theme. */
+  color-scheme: light;
+  margin-top: 20px;
+  padding: 16px;
+  background: #ffffff;
+  color: #16232a;
+  border: 1px solid var(--line);
+  border-top: 3px solid #115e59;
+  border-radius: var(--radius);
+}
+/* Brand focus ring: pine teal on the white card, 7.6:1 (WCAG 1.4.11 asks 3:1). */
+#agent-app:focus-visible, #agent-app :focus-visible { outline: 3px solid #115e59; outline-offset: 2px; }
+#agent-app .ns-inputbar input:focus { border-color: #115e59; }
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 620px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* The site's own form rules skip #agent-app (see :where(:not(#agent-app *)) above).
+   These undo the few that still reach it. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app a { color: #0b4541; }
+#agent-app small { color: var(--ns-muted); }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   decline label then has too little contrast.
+   The card is restyled in Brief Desk's teal: a light teal surface with a pine edge,
+   still clearly a permission prompt. Contrast: ink on #eef6f4 14.6:1, host line #3f5158
+   7.6:1; on white, request #23353b 12.8:1, "Don't send" #0b4541 10.8:1; white on the
+   #115e59 buttons 7.6:1. */
+#agent-app .ns-consent {
+  background: #eef6f4;
+  border: 1px solid #a9cdc6;
+  border-left: 4px solid #115e59;
+  border-radius: 12px;
+  padding: 12px 14px;
+  max-width: min(95%, 620px);
+}
+#agent-app .ns-consent-title { font-size: 14.5px; line-height: 1.4; color: #16232a; }
+#agent-app .ns-consent-sub { color: #3f5158; }
+#agent-app .ns-consent-req {
+  margin: 2px 0 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #23353b;
+  background: #ffffff;
+  border: 1px solid #d3e4e0;
+  border-radius: 8px;
+}
+#agent-app .ns-consent-actions button { background: #115e59; color: #ffffff; border: 1px solid #115e59; }
+#agent-app .ns-consent-actions button:hover { background: #0b4541; border-color: #0b4541; }
+#agent-app .ns-consent-actions button.ghost { background: #ffffff; color: #0b4541; border: 1px solid #115e59; }
+#agent-app .ns-consent-actions button.ghost:hover { background: #dceee9; color: #0b4541; }
+/* The answer: a clear pill. Allowed #14532d on #d7ecdf 7.4:1; Declined #7f1d1d on
+   #f6dfdf 7.9:1. site.js sets data-decision; the default (no attribute) is Allowed's look. */
+#agent-app .ns-consent-done {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: #d7ecdf;
+  color: #14532d;
+}
+#agent-app .ns-consent[data-decision] { background: #f5f9f8; border-left-color: #6f9f98; }
+#agent-app .ns-consent[data-decision="declined"] .ns-consent-done { background: #f6dfdf; color: #7f1d1d; }
+#agent-app .ns-consent.ns-action-window .ns-consent-sub { font-family: inherit; }
+/* The "real LLM" badge in Brief Desk's teal, not the runtime's bright green
+   (#0b4541 on #e1eeeb, 9.1:1). Mock and error badges keep their warning colours. */
+#agent-app .ns-llmbadge.real { background: #e1eeeb; color: #0b4541; border-color: #a9cdc6; }
+/* Agent names wrap to two lines instead of being cut ("ZELVORAQ AI Front ..."). */
+#agent-app .ns-anode { align-items: flex-start; }
+#agent-app .ns-anode .ns-adot { margin-top: 5px; }
+#agent-app .ns-anode .ns-aname {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row. Keep each
+   label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+.assistant-note { color: var(--muted); font-size: 0.95rem; }
+#assistant-status { color: var(--muted); font-size: 0.95rem; }
+
+/* The runtime adds its confirmation dialog to <body>, outside #agent-app. Brief Desk
+   itself has no action that asks first. */
+body > dialog { color-scheme: light; background: #ffffff; color: #16232a; border: 1px solid #cbd8d5; border-top: 3px solid #115e59; border-radius: 12px; }
+body > dialog::backdrop { background: rgba(14, 23, 25, 0.7); }
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em var(--sans); }
+body > dialog button { margin: 8px 8px 0 0; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; padding: 24px; font: 16px var(--sans); }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  #agent-app { padding: 12px; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(560px, 78vh); }
+  /* Phone header: the title on its own line, the two badges together on the next. */
+  #agent-app .ns-header { gap: 8px; }
+  #agent-app .ns-title { flex: 1 0 100%; font-size: 17px; }
+  #agent-app .ns-llmbadge { margin-left: 0; font-size: 11.5px; }
+  #agent-app .ns-devtoggle { margin-left: auto; }
+  #agent-app .ns-consent { max-width: 100%; }
+  #agent-app .ns-msg { max-width: 92%; }
+  .assistant-review { width: calc(100% - 32px); padding: 18px; }
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}

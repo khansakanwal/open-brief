@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Brief Desk by Open Brief: describe your project once and compare what freelancers' own sites say about it. No marketplace in between.">
+    <meta name="color-scheme" content="light dark">
+    <title>Brief Desk · Open Brief</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Open Brief, Brief Desk home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 4h12l6 6v18H7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 15h9M11.5 20h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Open Brief</span>
+        <span class="brand-sub">Brief Desk</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#brief">Your brief</a>
+        <a href="#directory">Freelancers</a>
+        <a href="#comparison">Comparison</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="top" class="hero" aria-labelledby="hero-heading">
+        <p class="eyebrow">Open Brief · Brief Desk</p>
+        <h1 id="hero-heading">Describe your project once. Ask freelancers' own AI front doors directly.</h1>
+        <p class="lead">No marketplace in between.</p>
+        <ol class="steps" aria-label="How it works">
+          <li><strong>Write one brief.</strong> What you need and by when.</li>
+          <li><strong>Visit each freelancer's own site.</strong> Every freelancer in the directory has their own page.</li>
+          <li><strong>Decide directly with them.</strong> Final scope and price come from each freelancer.</li>
+        </ol>
+      </section>
+
+      <section id="brief" class="section" aria-labelledby="brief-heading">
+        <h2 id="brief-heading">Your brief</h2>
+        <form id="brief-form" class="panel" novalidate>
+          <div class="field">
+            <label for="brief-description">What do you need built or done?</label>
+            <textarea id="brief-description" name="description" rows="5" required minlength="20" maxlength="1500" aria-describedby="description-hint"></textarea>
+            <small id="description-hint">20 to 1,500 characters. Describe the work, not yourself: no names, emails or phone numbers needed.</small>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="brief-timeline">Timeline <span class="optional">(optional)</span></label>
+              <input id="brief-timeline" name="timeline" maxlength="120" aria-describedby="timeline-hint">
+              <small id="timeline-hint">Such as "within 4 weeks".</small>
+            </div>
+            <div class="field">
+              <label for="brief-budget">Budget in USD <span class="optional">(optional)</span></label>
+              <input id="brief-budget" name="budget" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="budget-privacy">
+            </div>
+          </div>
+          <p id="budget-privacy" class="privacy-note">Your budget stays on this page. Freelancers never see it.</p>
+          <button id="save-brief" class="button" type="submit">Save my brief</button>
+          <p id="brief-status" class="status" role="status" tabindex="-1"></p>
+        </form>
+      </section>
+
+      <section id="directory" class="section" aria-labelledby="directory-heading">
+        <h2 id="directory-heading">Freelancer sites in the directory</h2>
+        <p class="section-intro"><span id="directory-count"></span>. Each one runs its own site and its own public agent network. This directory lists only their names and network addresses.</p>
+        <ul id="directory-list" class="directory"></ul>
+        <noscript><p>Please enable JavaScript to see the directory.</p></noscript>
+      </section>
+
+      <section id="comparison" class="section" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Comparison</h2>
+        <p class="section-intro">One row per freelancer asked, filled only from what that freelancer's own site answered. Final scope and price come from each freelancer.</p>
+        <p id="comparison-empty" class="empty">No answers yet.</p>
+        <div class="table-wrap">
+          <table id="comparison-table" hidden>
+            <caption class="visually-hidden">Answers from each freelancer asked</caption>
+            <thead>
+              <tr>
+                <th scope="col">Freelancer</th>
+                <th scope="col">Verdict</th>
+                <th scope="col">Matching service</th>
+                <th scope="col">Listed starting price</th>
+                <th scope="col">Your budget</th>
+                <th scope="col">Ways to work</th>
+                <th scope="col">Their page</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-rows"></tbody>
+          </table>
+        </div>
+        <button id="clear-comparison" class="button button-ghost" type="button" disabled>Clear the comparison</button>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p><span class="brand-word">Open Brief</span> · Brief Desk</p>
+      <p>Open Brief does not handle payments. Deals happen directly with each freelancer or on a platform they choose.</p>
+    </footer>
+  </body>
+</html>
