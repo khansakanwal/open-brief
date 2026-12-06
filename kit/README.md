@@ -9,8 +9,9 @@ No server, no account, no backend.
 There are two ways to use it, and both make byte-identical sites:
 
 - **Command line:** `node kit/create-front-door.mjs profile.json --out sites/<slug>`
-- **Browser:** the kit page in `sites/kit/` (fill a form or load an example, check,
-  preview, download a `.zip`). It runs fully in the browser; nothing is uploaded.
+- **Browser:** the kit page in `sites/kit/`, live at https://openbrief-kit.vercel.app/
+  (fill a form or load an example, check, preview, download a `.zip`). It runs fully in
+  the browser; nothing is uploaded.
 
 ## Command line
 
