@@ -58,6 +58,29 @@ export function publicJsonFiles(network) {
 export const SANDBOX_CSP = "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'";
 
 /**
+ * The Content-Security-Policy for the site's pages: only the site's own scripts, no
+ * third-party code, model calls to any https router (or one on this computer), and no
+ * plugins. The visitor's key lives on this origin, so the spec asks for a restrictive
+ * policy (worldwide_agentic_web_mvp_spec.md, section 4). It has no frame-ancestors:
+ * callers load bridge/action-bridge.html in a hidden frame.
+ */
+export const PAGE_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'";
+
+/**
+ * The site's pages, which get PAGE_CSP and two more security headers.
+ */
+export const PAGE_FILES = ["/", "/index.html", "/bridge/action-bridge.html"];
+
+/**
+ * The headers every page gets, as [name, value] pairs.
+ */
+export const PAGE_HEADERS = [
+  ["Content-Security-Policy", PAGE_CSP],
+  ["X-Content-Type-Options", "nosniff"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+];
+
+/**
  * Escape text for HTML.
  *
  * :param text: The text.
@@ -397,6 +420,10 @@ function headersFile(network) {
     lines.push(file, "  Access-Control-Allow-Origin: *");
   }
   lines.push("/runtime/sandbox-worker.js", `  Content-Security-Policy: ${SANDBOX_CSP}`);
+  lines.push("# The pages: only this site's own code, no plugins.");
+  for (const page of PAGE_FILES) {
+    lines.push(page, ...PAGE_HEADERS.map(([name, value]) => `  ${name}: ${value}`));
+  }
   return `${lines.join("\n")}\n`;
 }
 
@@ -415,6 +442,12 @@ function vercelFile(network) {
     source: "/runtime/sandbox-worker.js",
     headers: [{key: "Content-Security-Policy", value: SANDBOX_CSP}],
   });
+  for (const page of PAGE_FILES) {
+    headers.push({
+      source: page,
+      headers: PAGE_HEADERS.map(([key, value]) => ({key: key, value: value})),
+    });
+  }
   return `${JSON.stringify({headers: headers}, null, 2)}\n`;
 }
 

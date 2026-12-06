@@ -42,13 +42,13 @@
     },
 
     # The name the consent card shows for each freelancer network, keyed by the exact URL
-    # in the front agent's "tools". These URLs work only on this machine. Before hosting,
-    # put each freelancer's https network URL here, in "tools" and in directory.json, and
-    # its origin in allowed_peers.
+    # in the front agent's "tools". These are the freelancers' public https network URLs.
+    # A new freelancer goes here, in "tools" and in directory.json, and its origin in
+    # allowed_peers (DESIGN_NOTES.md, "Adding a freelancer node").
     "link_labels": {
-        "http://127.0.0.1:8080/zelvoraq": "ZELVORAQ",
-        "http://127.0.0.1:8082/northpine": "Northpine Studio (demo)",
-        "http://127.0.0.1:8083/kalam": "Kalam Copy (demo)"
+        "https://agent.zelvoraq.com/zelvoraq": "ZELVORAQ",
+        "https://northpine-studio-demo.vercel.app/northpine": "Northpine Studio (demo)",
+        "https://kalam-copy-demo.vercel.app/kalam": "Kalam Copy (demo)"
     },
 
     "commondefs": {
@@ -124,9 +124,9 @@ How to work:
 """,
             # Each freelancer's exact network URL, as in link_labels and directory.json.
             "tools": [
-                "http://127.0.0.1:8080/zelvoraq",
-                "http://127.0.0.1:8082/northpine",
-                "http://127.0.0.1:8083/kalam"
+                "https://agent.zelvoraq.com/zelvoraq",
+                "https://northpine-studio-demo.vercel.app/northpine",
+                "https://kalam-copy-demo.vercel.app/kalam"
             ]
         }
     ]

@@ -175,7 +175,7 @@ export class App {
       "mode": "light"
     },
     "allowedWriteCallers": [
-      "http://localhost:8081"
+      "https://openbrief-desk.vercel.app"
     ],
     "sampleQueries": [
       "What does Northpine Studio offer, and what are the listed prices?",

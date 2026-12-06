@@ -7,22 +7,30 @@ only from each freelancer's own answer. There is no marketplace and no central f
 data. It was made from `../brief_desk_source/` with the agentify-website skill. See
 `DESIGN_NOTES.md` for the inventory, the design and how to add a freelancer.
 
-From the repository root, run Brief Desk and the freelancer sites on different host
-names (on one host name the runtime's key cookie would reach the other site):
+Live: **https://openbrief-desk.vercel.app/**. The network URL is
+`https://openbrief-desk.vercel.app/brief_desk`. The directory lists three freelancer
+sites, each on its own origin:
 
-```shell
-node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/zelvoraq --port 8080 --open-as 127.0.0.1
-node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/demo_northpine --port 8082 --open-as 127.0.0.1
-node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/demo_kalam --port 8083 --open-as 127.0.0.1
-node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/brief_desk --port 8081 --open-as localhost
-```
+| Freelancer | Network URL |
+| --- | --- |
+| ZELVORAQ | `https://agent.zelvoraq.com/zelvoraq` |
+| Northpine Studio (demo) | `https://northpine-studio-demo.vercel.app/northpine` |
+| Kalam Copy (demo) | `https://kalam-copy-demo.vercel.app/kalam` |
 
 Northpine Studio and Kalam Copy are **demo** nodes made with the Open Brief Kit: fictional
 businesses with illustrative prices and no reviews. They are tagged "Demo" in the directory
-and the comparison. The three freelancer sites share the `127.0.0.1` host name because this
-machine has no IPv6 (see `DESIGN_NOTES.md`), so **Always allow** on one covers all three.
+and the comparison.
 
-Then open http://localhost:8081/. The network URL is `http://localhost:8081/brief_desk`.
+To run it on your computer, from the repository root:
+
+```shell
+node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/brief_desk --port 8081 --open-as localhost
+```
+
+Then open http://localhost:8081/. It asks the live freelancer sites above, which share
+their profile and service match with every site. Their discovery-call windows open only
+for the hosted Brief Desk. `node e2e/brief_desk.e2e.mjs` runs the whole flow at the public
+addresses without the internet (see the root README).
 
 ## What it does
 
@@ -38,28 +46,30 @@ Then open http://localhost:8081/. The network URL is `http://localhost:8081/brie
   chat messages before the model gets them.
 - The assistant runs in your browser with your own LLM key (hosted Otari and
   `alibaba/qwen3.8-flash` by default). Your messages and the brief's description and
-  timeline go to the LLM provider you choose. On `localhost` the runtime also keeps the key
-  in a cookie that other local pages on that host name can read, so use a key with a low
-  spending limit. Afterwards, select **Delete setup** under **Advanced settings
-  (optional)** and close the tab.
+  timeline go to the LLM provider you choose. The key stays in this browser, for this
+  site only, and is never sent to a freelancer site. On `localhost` the runtime also keeps
+  the key in a cookie that other local pages on that host name can read, so use a key with
+  a low spending limit there. Afterwards, select **Delete setup** under **Advanced
+  settings (optional)** and close the tab.
+- The hosted pages send a strict Content-Security-Policy (`vercel.json`): only this site's
+  own scripts run, and frames come only from this site and the three freelancer origins.
 
 ## Linked sites: ZELVORAQ and the two demos
 
 The two demo nodes behave like ZELVORAQ below, with their own names, prices and windows.
 
-- Network URL: `http://127.0.0.1:8080/zelvoraq` (served with the first command above).
-- The consent card shows "Contact ZELVORAQ on your behalf?", the host `127.0.0.1:8080` and
+- Network URL: `https://agent.zelvoraq.com/zelvoraq`.
+- The consent card shows "Contact ZELVORAQ on your behalf?", the host `agent.zelvoraq.com` and
   the first 140 characters of the request. Its decline button says **Don't send**; then
   nothing is fetched from ZELVORAQ and the row says "Not asked". **Always allow** skips the
-  card for every partner on that host until the page is reloaded (the budget check still
-  runs).
+  card for that host until the page is reloaded (the budget check still runs).
 - A request holds only the project need and the timeline. The assistant is told never to
   put the budget, names, emails or phone numbers in it. The runtime does not filter
   requests, but Brief Desk's guard in `site.js` refuses any request with the budget figure.
   Check other details on the card.
 - ZELVORAQ's network runs in this browser on your key, with only the actions ZELVORAQ's
-  bridge shares with `http://localhost:8081`: its profile and service match (shared with
-  every site) and its discovery call request. A call costs more than the card's estimate.
+  bridge shares with `https://openbrief-desk.vercel.app`: its profile and service match
+  (shared with every site) and its discovery call request. A call costs more than the card's estimate.
 - A discovery call request opens in ZELVORAQ's own window, where you type your name and
   email. The chat gets only a reference.
 - Sites that call `…/brief_desk` get no site tools (the bridge shares nothing: a brief

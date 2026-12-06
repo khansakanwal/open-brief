@@ -40,5 +40,5 @@
   "links": [],
   "theme": {"primary": "#7a2e1f", "accent": "#9a3b24", "background": "#fffaf5", "mode": "light"},
   "demo": true,
-  "allowedWriteCallers": ["http://localhost:8081"]
+  "allowedWriteCallers": ["https://openbrief-desk.vercel.app"]
 }

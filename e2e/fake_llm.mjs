@@ -195,6 +195,9 @@ export class FakeLlm {
    */
   static frontDoorStep(body) {
     const {user, results} = FakeLlm.turn(body);
+    if (/discovery call/i.test(user) && FakeLlm.offers(body, "website_request_discovery_call")) {
+      return FakeLlm.discoveryCallStep(results);
+    }
     if (!results.length && FakeLlm.offers(body, "website_get_agency_profile") && FakeLlm.offers(body, "website_match_services")) {
       return {tools: [
         {name: "website_get_agency_profile", arguments: {}},
@@ -232,6 +235,28 @@ export class FakeLlm {
   }
 
   /**
+   * The project summary the stand-in sends for a discovery call: the need only.
+   */
+  static CALL_SUMMARY = "A WhatsApp assistant that answers appointment questions for our dental clinic and books visits after hours.";
+
+  /**
+   * A front door asked for a discovery call: call its shared request once, then report
+   * the reference, or the site's reason, as given.
+   *
+   * :param results: This turn's tool results.
+   * :return: The step.
+   */
+  static discoveryCallStep(results) {
+    const result = results.find((r) => r.name === "website_request_discovery_call");
+    if (!result) {
+      return {tools: [{name: "website_request_discovery_call", arguments: {projectSummary: FakeLlm.CALL_SUMMARY}}]};
+    }
+    const receipt = FakeLlm.json(result.content);
+    const reference = receipt?.result?.reference;
+    return {text: reference ? `Your discovery call request is ready in our window. Reference ${reference}.` : `The request did not go through: ${result.content.slice(0, 300)}`};
+  }
+
+  /**
    * Brief Desk's front agent: read the brief, ask each freelancer in turn (one partner
    * call per reply, in directory order), record each answer in its own words, check a
    * recorded starting price against the budget, then summarize.
@@ -242,6 +267,12 @@ export class FakeLlm {
   static briefDeskStep(body) {
     const {user, results} = FakeLlm.turn(body);
     const last = results.at(-1);
+    if (/discovery call with zelvoraq/i.test(user)) {
+      // Only the project need goes to ZELVORAQ: no budget, no personal details.
+      return last
+        ? {text: `ZELVORAQ: ${last.content}`}
+        : {tools: [{name: "zelvoraq", arguments: {request: `Please request a discovery call for this project: ${FakeLlm.CALL_SUMMARY}`}}]};
+    }
     if (!last && !/ask the freelancers/i.test(user)) {
       return {text: "I can compare only the starting prices freelancers gave with your budget, and I never see the budget itself."};
     }

@@ -19,6 +19,23 @@ consent at every step.
 Open Brief does not replace marketplaces. It is the discovery and first-scoping layer:
 the deal happens directly or on whichever platform the freelancer chooses.
 
+## Live demo
+
+Every site is static and served over HTTPS, each on its own origin:
+
+| Site | Address | Network URL |
+| --- | --- | --- |
+| Brief Desk (client side) | https://openbrief-desk.vercel.app/ | `https://openbrief-desk.vercel.app/brief_desk` |
+| ZELVORAQ (real freelancer node) | https://agent.zelvoraq.com/ | `https://agent.zelvoraq.com/zelvoraq` |
+| Northpine Studio (demo node) | https://northpine-studio-demo.vercel.app/ | `https://northpine-studio-demo.vercel.app/northpine` |
+| Kalam Copy (demo node) | https://kalam-copy-demo.vercel.app/ | `https://kalam-copy-demo.vercel.app/kalam` |
+| Open Brief Kit | https://openbrief-kit.vercel.app/ | — |
+
+To try it: open Brief Desk, write a brief (the budget is optional and stays on the page),
+press **Ask the freelancers**, and allow or decline each consent card. The assistants run
+in your browser on your own model key, which you set once under **⚙ AI model settings**;
+it is stored only in your browser, for that site.
+
 ## What's in this repository
 
 | Folder | What it is |
@@ -41,23 +58,37 @@ the deal happens directly or on whichever platform the freelancer chooses.
 4. Brief Desk compares the answers. If the client wants, it asks the chosen node to open a
    discovery-call request, which the client confirms in that site's own window.
 
+## Hosting
+
+Each folder in `sites/` is deployed as its own static Vercel project (no build step),
+with that folder as the root. Its `vercel.json` sets the headers the spec and the skill
+ask for:
+
+- `Access-Control-Allow-Origin: *` on the public files only (`agent-manifest.json`, the
+  network file, `links.json`, `agent-mcp.json` and the two `.well-known` files);
+- the sandbox worker's own Content-Security-Policy;
+- a strict Content-Security-Policy on the pages: only the site's own scripts, model calls
+  to an https router (or one on the visitor's computer), frames only from the site itself
+  and, for Brief Desk, the three freelancer origins. Bridge pages stay frameable.
+
+Sites made with the kit get the same headers in `vercel.json` and `_headers`.
+
 ## Run it locally
 
 Requires Node 22 or later.
 
 ```shell
 # Each in its own terminal
-node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/zelvoraq --port 8080 --open-as 127.0.0.1
-node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/demo_northpine --port 8082 --open-as 127.0.0.1
-node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/demo_kalam --port 8083 --open-as 127.0.0.1
 node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/brief_desk --port 8081 --open-as localhost
-
-# The kit page
+node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/zelvoraq --port 8080 --open-as 127.0.0.1
 node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/kit --port 8090
 ```
 
-Then open http://localhost:8081/ (Brief Desk) or http://127.0.0.1:8090/ (the kit).
-The assistants run in the browser with the visitor's own LLM key in this local build.
+Then open http://localhost:8081/ (Brief Desk), http://127.0.0.1:8080/ (ZELVORAQ) or
+http://127.0.0.1:8090/ (the kit). Brief Desk's directory lists the freelancers' public
+https network URLs, so a local Brief Desk asks the live freelancer sites. To run the whole
+flow on your computer at the public addresses, without the internet, use the end-to-end
+checks below.
 
 ## Tests
 
@@ -68,15 +99,22 @@ The assistants run in the browser with the visitor's own LLM key in this local b
 (cd sites/demo_kalam && node --test "tests/*.test.mjs")      # 27 tests
 node --test kit/tests/*.test.mjs                             # 11 tests
 node kit/sync-kit-page.mjs --check
-node e2e/brief_desk.e2e.mjs                                  # full client flow, budget never leaks
+node e2e/brief_desk.e2e.mjs                                  # full client flow and discovery call, budget never leaks
+node e2e/nodes.e2e.mjs                                       # each freelancer page's own assistant
 node e2e/kit_page.e2e.mjs                                    # kit page builds the same site as the CLI
 ```
 
+The end-to-end checks run in headless Chromium (Playwright) with a scripted stand-in
+model, so no provider is called and no key is used. `e2e/production_routes.mjs` serves
+every site at its public https address from the local folder, with exactly the headers
+its `vercel.json` sets, so the checks run the hosted configuration. They fail on any
+Content-Security-Policy violation and on any request outside the mapped sites.
+
 ## Status
 
-- All unit tests and both end-to-end tests pass with a scripted model.
-- Not yet hosted publicly and not yet tested against a live LLM. Public HTTPS hosting is the
-  next step.
+- All unit tests and the three end-to-end tests pass with a scripted model, at the public
+  addresses and with the hosted headers.
+- Not yet tested against a live LLM.
 
 ## Credits
 

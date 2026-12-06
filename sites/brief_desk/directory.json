@@ -4,19 +4,19 @@
   "freelancers": [
     {
       "name": "ZELVORAQ",
-      "networkUrl": "http://127.0.0.1:8080/zelvoraq",
+      "networkUrl": "https://agent.zelvoraq.com/zelvoraq",
       "description": "AI agents, business automation, AI-powered websites and e-commerce for small businesses.",
       "demo": false
     },
     {
       "name": "Northpine Studio (demo)",
-      "networkUrl": "http://127.0.0.1:8082/northpine",
+      "networkUrl": "https://northpine-studio-demo.vercel.app/northpine",
       "description": "Fictional demo profile made with the Open Brief Kit: logo and brand identity design only.",
       "demo": true
     },
     {
       "name": "Kalam Copy (demo)",
-      "networkUrl": "http://127.0.0.1:8083/kalam",
+      "networkUrl": "https://kalam-copy-demo.vercel.app/kalam",
       "description": "Fictional demo profile made with the Open Brief Kit: SEO blog writing and website copy only.",
       "demo": true
     }

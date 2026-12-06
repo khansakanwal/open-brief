@@ -36,6 +36,12 @@ else. Serve `runtime/sandbox-worker.js` with
 Do not block framing for `bridge/`: callers load `bridge/action-bridge.html` in a
 hidden frame. Use HTTPS.
 
+The pages (`/`, `index.html` and `bridge/action-bridge.html`) also get a strict
+Content-Security-Policy, because your visitors' keys live on this site: only this site's
+own scripts run, model calls may go to any https router (or one on the visitor's own
+computer), and plugins are blocked. `_headers` and `vercel.json` already set it. If you
+add a script or a font from another site, add that site to the policy.
+
 ## Who may open your call-request window
 
 Reads (your profile and the service match) are shared with every site. The

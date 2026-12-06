@@ -4,7 +4,12 @@ ZELVORAQ's website with an AI "front door" built into the page. Other agent site
 also call it. It was made from `../zelvoraq_source/` with the agentify-website skill.
 See `DESIGN_NOTES.md` for the inventory and design.
 
-From the repository root, run:
+Live: **https://agent.zelvoraq.com/**. The network URL is
+`https://agent.zelvoraq.com/zelvoraq` (the folder that holds `agent-manifest.json`, then the
+network name). `vercel.json` sets the hosting headers: CORS on the public files, the
+sandbox worker's policy, and a strict Content-Security-Policy on the pages.
+
+To run it on your computer, from the repository root:
 
 ```shell
 node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/zelvoraq --port 8080
@@ -12,9 +17,6 @@ node vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs sites/zel
 
 Then open http://127.0.0.1:8080/. Use this server, not `file://`: modules need HTTP, and
 the server sends the CORS header on the public files.
-
-The network URL is `http://127.0.0.1:8080/zelvoraq` (the folder that holds
-`agent-manifest.json`, then the network name).
 
 ## What it does
 

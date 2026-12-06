@@ -1,7 +1,10 @@
 // End-to-end check of the browser-based Open Brief Kit page (sites/kit/) in headless
 // Chromium: load an example, check it, preview it, download the .zip, unzip it, and run
 // the downloaded site's own build check and tests. Also checks that a bad profile is
-// refused with field-level messages, and that the page fits a 390 px phone.
+// refused with field-level messages, and that the page fits a 390 px phone. The page is
+// opened at its public address (https://openbrief-kit.vercel.app) with the headers its
+// vercel.json sets there, including the Content-Security-Policy, through
+// production_routes.mjs, and no page may break that policy.
 //
 // Run from the repository root:
 //   node e2e/kit_page.e2e.mjs
@@ -15,10 +18,11 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
+const { ORIGINS, ProductionRoutes } = await import("./production_routes.mjs");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL = path.join(ROOT, "vendor-agentic-web/skills/agentify-website");
-const KIT = "http://127.0.0.1:8090/";
+const KIT = `${ORIGINS.kit}/`;
 
 /**
  * Start the kit page's static server.
@@ -57,10 +61,13 @@ function run(args, cwd = ROOT) {
 async function main() {
   const out = await mkdtemp(path.join(os.tmpdir(), "open-brief-kit-e2e-"));
   const server = await serve();
+  const routes = new ProductionRoutes(ROOT, [{origin: ORIGINS.kit, port: 8090, folder: "sites/kit"}]);
+  await routes.load();
   const browser = await chromium.launch();
   const report = [];
   try {
     const context = await browser.newContext({viewport: {width: 1280, height: 900}, acceptDownloads: true});
+    await routes.attach(context);
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -115,6 +122,7 @@ async function main() {
     await mkdir(path.join(ROOT, "screens"), {recursive: true});
     await page.screenshot({path: path.join(ROOT, "screens/kit-desktop.png"), fullPage: true});
     const phone = await browser.newContext({viewport: {width: 390, height: 844}});
+    await routes.attach(phone);
     const phonePage = await phone.newPage();
     phonePage.on("pageerror", (error) => errors.push(error.message));
     await phonePage.goto(KIT);
@@ -130,6 +138,9 @@ async function main() {
     await phonePage.screenshot({path: path.join(ROOT, "screens/kit-mobile-390.png"), fullPage: true});
     await phone.close();
     assert.deepEqual(errors, [], `Page errors: ${errors.join("; ")}`);
+    report.push(`Requests outside the kit site: ${routes.blocked.length}; CSP violations: ${routes.violations.length}`);
+    assert.deepEqual(routes.blocked, [], `Requests outside the kit site: ${routes.blocked.join(", ")}`);
+    assert.deepEqual(routes.violations, [], `CSP violations: ${routes.violations.join(" | ")}`);
 
     // Unzip and check the downloaded site.
     const unzip = spawnSync("unzip", ["-q", zipFile, "-d", path.join(out, "site")], {encoding: "utf8"});

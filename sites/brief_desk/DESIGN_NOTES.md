@@ -19,10 +19,11 @@ was skipped. This file records what it would have shown.
 
 - Network `brief_desk`, one front agent `brief_desk`, plain delegation, no specialists, no
   `demo_mode`, no AAOSA. Model `alibaba/qwen3.8-flash` on hosted Otari (BYOK).
-- Tools: three partner networks: `http://127.0.0.1:8080/zelvoraq` (tool `zelvoraq`,
+- Tools: three partner networks: `https://agent.zelvoraq.com/zelvoraq` (tool `zelvoraq`,
   consent label "ZELVORAQ"), and the two kit-made demo nodes
-  `http://127.0.0.1:8082/northpine` (tool `northpine`, "Northpine Studio (demo)") and
-  `http://127.0.0.1:8083/kalam` (tool `kalam`, "Kalam Copy (demo)"); plus the four
+  `https://northpine-studio-demo.vercel.app/northpine` (tool `northpine`, "Northpine Studio
+  (demo)") and `https://kalam-copy-demo.vercel.app/kalam` (tool `kalam`, "Kalam Copy
+  (demo)"); plus the four
   `website_*` actions. `allowed_peers` lists the three origins, closed peer policy.
 - Instructions: read the brief; ask each directory freelancer once with a neutral request
   (project need + timeline, asking for verdict, matching service, listed starting price,
@@ -36,14 +37,16 @@ was skipped. This file records what it would have shown.
   shortened to make room for the longer "Partner tools" line).
 - Limits from the runtime: at most 4 partner calls per message and 1 per partner, so up
   to 4 directory entries can be asked in one message. Three are listed now.
-- **Host names.** The demo nodes run on `127.0.0.1` (ports 8082 and 8083), not on `[::1]`
-  as `linking.md` suggests for a third site: this sandbox has no IPv6 (binding `::1` fails
-  with `EAFNOSUPPORT`). Brief Desk stays on `localhost`, so the visitor's key cookie still
-  never reaches a partner. The three partners share the `127.0.0.1` host name with each
-  other, so (a) a partner page could read another partner's key cookie if a visitor set a
-  key up on a partner page itself, and (b) **Always allow** on one partner's card covers
-  all three until reload. The budget guard still runs on every call. On real hosting each
-  freelancer has its own https origin and neither applies.
+- **Origins.** Brief Desk and each freelancer site are on their own https origin
+  (Brief Desk `openbrief-desk.vercel.app`, ZELVORAQ `agent.zelvoraq.com`, the demos
+  `northpine-studio-demo.vercel.app` and `kalam-copy-demo.vercel.app`), so the visitor's
+  key never reaches a partner, and **Always allow** covers only the one host on its card.
+  `e2e/brief_desk.e2e.mjs` runs at these addresses through `e2e/production_routes.mjs`,
+  which maps each origin to a local server with that site's `vercel.json` headers.
+- **Hosting headers** (`vercel.json`): the public files get
+  `Access-Control-Allow-Origin: *`, the sandbox worker gets its own policy, and the pages
+  get a strict Content-Security-Policy whose `frame-src` lists the three freelancer
+  origins (their bridges load in hidden frames). A new freelancer's origin goes there too.
 - **Demo tag.** Entries with `demo: true` show a "Demo" tag in the directory and in the
   comparison's name cell (`renderComparison`). Their names end in "(demo)" in the data, so
   the consent card, the agent names and the agent's summary say so too. Next to the tag,
@@ -96,8 +99,8 @@ form asks for no names or contact details, but the runtime does not filter them.
 
 ## Adding a freelancer node
 
-For each new node, with network URL `<URL>` (such as `http://127.0.0.1:8083/kalam`;
-use `[::1]` where the machine has IPv6), origin `<ORIGIN>` and name `<Name>`:
+For each new node, with network URL `<URL>` (such as
+`https://kalam-copy-demo.vercel.app/kalam`), origin `<ORIGIN>` and name `<Name>`:
 
 1. `directory.json`: add `{"name": "<Name>", "networkUrl": "<URL>", "description": "<one line>", "demo": true}`.
 2. `brief_desk.hocon`:
@@ -105,10 +108,11 @@ use `[::1]` where the machine has IPv6), origin `<ORIGIN>` and name `<Name>`:
    - the front agent's `tools`: add `"<URL>"`;
    - the "Partner tools:" line: add `, <tool> (<Name>)`, where `<tool>` is the URL's path
      with `_` between parts (`App.toolName`; the build prints it).
-3. `agent-manifest.json`: add `"<ORIGIN>"` to `allowed_peers`.
+3. `agent-manifest.json`: add `"<ORIGIN>"` to `allowed_peers`; `vercel.json`: add it to
+   the pages' `frame-src`.
 4. Rebuild with `build_network.mjs`, then update the test `testDirectory`'s expected list.
    `record_freelancer_answer`'s enum follows `directory.json` by itself.
-5. Run `check_partner.mjs <URL> --origin http://localhost:8081`.
+5. Run `check_partner.mjs <URL> --origin https://openbrief-desk.vercel.app`.
 
 The site code, actions and page need no change. The Northpine and Kalam demo nodes were
 added this way; they were generated with the Open Brief Kit (`kit/`) from
@@ -145,4 +149,5 @@ runtime's limit of 4 partner calls per message; a fifth entry would need a secon
 - **The assistant is a light card in both themes**, as on the ZELVORAQ node, because the
   runtime draws its surfaces in white. Site form rules are scoped with
   `:where(:not(#agent-app *))`.
-- **ZELVORAQ unchanged**: its write callers already list `http://localhost:8081`.
+- **ZELVORAQ's write callers** list `https://openbrief-desk.vercel.app`, so its
+  discovery-call window opens only for the hosted Brief Desk.

@@ -1145,7 +1145,7 @@ class ZelvoraqSiteTest {
   static async testSharedRequestKeepsDetailsInTheWindow() {
     const write = (await ZelvoraqSiteTest.bridgeActions()).get(IRREVERSIBLE_ACTION);
     const childrenBefore = document.body.children.length;
-    assert.deepEqual(write.execute({projectSummary: "  short  "}, {callerOrigin: "http://localhost:8081"}), {
+    assert.deepEqual(write.execute({projectSummary: "  short  "}, {callerOrigin: "https://openbrief-desk.vercel.app"}), {
       ok: false,
       reason: "Please describe your project in at least 10 characters.",
       field: "projectSummary",
@@ -1158,7 +1158,7 @@ class ZelvoraqSiteTest {
     assert.equal(result.reference, "DEMO-001");
     assert.equal(result.sent, false);
     ZelvoraqSiteTest.assertNoPersonalData(result);
-    assert.equal(DiscoveryCallWindow.hostOf("http://localhost:8081"), "localhost:8081");
+    assert.equal(DiscoveryCallWindow.hostOf("https://openbrief-desk.vercel.app"), "openbrief-desk.vercel.app");
     assert.equal(DiscoveryCallWindow.hostOf(undefined), "another site");
   }
 
