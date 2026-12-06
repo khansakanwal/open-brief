@@ -1,8 +1,13 @@
-// End-to-end check of Open Brief on this machine: Brief Desk (http://localhost:8081) asks
-// ZELVORAQ (http://127.0.0.1:8080/zelvoraq) and the two kit-made demo nodes, Northpine
-// Studio (http://127.0.0.1:8082/northpine) and Kalam Copy (http://127.0.0.1:8083/kalam), through
-// the real pages, the real runtime and headless Chromium. The model is a local scripted stand-in (fake_llm.mjs on
-// http://127.0.0.1:8099/v1), so no real provider is called and no key is used.
+// End-to-end check of Open Brief at its public addresses, run on this machine: Brief Desk
+// (https://openbrief-desk.vercel.app) asks ZELVORAQ (https://agent.zelvoraq.com/zelvoraq)
+// and the two kit-made demo nodes, Northpine Studio
+// (https://northpine-studio-demo.vercel.app/northpine) and Kalam Copy
+// (https://kalam-copy-demo.vercel.app/kalam), through the real pages, the real runtime and
+// headless Chromium. production_routes.mjs maps each public origin to a local server and
+// adds that site's vercel.json headers, so this runs the hosted configuration, including
+// the pages' Content-Security-Policy, without the internet. The model is a local scripted
+// stand-in (fake_llm.mjs, reached as https://llm.e2e.test/v1), so no real provider is
+// called and no key is used.
 //
 // Run from the repository root:
 //   node e2e/brief_desk.e2e.mjs
@@ -11,8 +16,12 @@
 // node's server, that each consent card names its host before anything is fetched from
 // it, that each node's own network runs and fills the comparison from its own answer
 // (ZELVORAQ Good fit, both demos Not a fit), and that "Don't send" for Northpine only
-// gives a "Not asked" row with no request to Northpine. It saves four screenshots: each
-// whole page and a close-up of the assistant card, at 1280 px and 390 px.
+// gives a "Not asked" row with no request to Northpine. It then asks ZELVORAQ for a
+// discovery call: the request opens in ZELVORAQ's own window, the visitor types their
+// details there, and the agents never see them. It checks that no page breaks its
+// Content-Security-Policy and that nothing is fetched outside the mapped sites. It saves
+// four screenshots: each whole page and a close-up of the assistant card, at 1280 px and
+// 390 px.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
@@ -21,15 +30,19 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FakeLlm } from "./fake_llm.mjs";
+import { ORIGINS, ProductionRoutes } from "./production_routes.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SERVE = path.join(ROOT, "vendor-agentic-web/skills/agentify-website/scripts/serve_site.mjs");
-const BRIEF_DESK = "http://localhost:8081/";
+const BRIEF_DESK = `${ORIGINS.brief_desk}/`;
+const LLM_ORIGIN = "https://llm.e2e.test";
 const LLM_PORT = 8099;
 const BUDGET = "800";
+// The visitor's own details, typed only in ZELVORAQ's discovery-call window.
+const VISITOR = {name: "Ada Example", email: "ada@example.com"};
 const BRIEF = {
   description: "A WhatsApp assistant that answers appointment questions for our dental clinic and books visits after hours.",
   timeline: "within 6 weeks",
@@ -88,10 +101,12 @@ class BriefDeskE2E {
    *
    * :param browser: The browser.
    * :param viewport: The viewport size.
+   * :param routes: The public-origin routes.
    * :return: The page, ready to use.
    */
-  static async open(browser, viewport) {
+  static async open(browser, viewport, routes) {
     const context = await browser.newContext({viewport: viewport});
+    await routes.attach(context);
     // Request ids come from crypto.randomUUID, whose random hex could hold "800" by
     // chance and fail the search below for a reason that is not the budget. Make them
     // fixed and digit-poor for this check only.
@@ -108,7 +123,7 @@ class BriefDeskE2E {
       document.querySelector("#agent-app .ns-settings-advanced").open = true;
     });
     await page.fill("#ns-key", "e2e-local-key-not-secret");
-    await page.fill("#ns-router", `http://127.0.0.1:${LLM_PORT}/v1`);
+    await page.fill("#ns-router", `${LLM_ORIGIN}/v1`);
     await page.fill("#ns-model", FakeLlm.MODEL);
     await Promise.all([page.waitForEvent("load"), page.click("#ns-apply")]);
     await page.waitForFunction(() => /Assistant connected/.test(document.querySelector("#assistant-status")?.textContent || ""), null, {timeout: 15000});
@@ -169,16 +184,24 @@ class BriefDeskE2E {
       await BriefDeskE2E.serve("sites/brief_desk", 8081, "localhost", logs.brief_desk),
     ];
     const NODES = [
-      {key: "zelvoraq", label: "ZELVORAQ", host: "127.0.0.1:8080", network: "/zelvoraq.network.json"},
-      {key: "northpine", label: "Northpine Studio (demo)", host: "127.0.0.1:8082", network: "/northpine.network.json"},
-      {key: "kalam", label: "Kalam Copy (demo)", host: "127.0.0.1:8083", network: "/kalam.network.json"},
+      {key: "zelvoraq", label: "ZELVORAQ", host: "agent.zelvoraq.com", network: "/zelvoraq.network.json"},
+      {key: "northpine", label: "Northpine Studio (demo)", host: "northpine-studio-demo.vercel.app", network: "/northpine.network.json"},
+      {key: "kalam", label: "Kalam Copy (demo)", host: "kalam-copy-demo.vercel.app", network: "/kalam.network.json"},
     ];
+    const routes = new ProductionRoutes(ROOT, [
+      {origin: ORIGINS.zelvoraq, port: 8080, folder: "sites/zelvoraq"},
+      {origin: ORIGINS.northpine, port: 8082, folder: "sites/demo_northpine"},
+      {origin: ORIGINS.kalam, port: 8083, folder: "sites/demo_kalam"},
+      {origin: ORIGINS.brief_desk, port: 8081, folder: "sites/brief_desk"},
+      {origin: LLM_ORIGIN, port: LLM_PORT, folder: null},
+    ]);
+    await routes.load();
     const browser = await chromium.launch();
     const report = [];
     const count = async (key) => (await BriefDeskE2E.readLog(logs[key])).lines.length;
     try {
       // 1. Allow all three: desktop.
-      const page = await BriefDeskE2E.open(browser, {width: 1280, height: 900});
+      const page = await BriefDeskE2E.open(browser, {width: 1280, height: 900}, routes);
       await BriefDeskE2E.submitBrief(page);
       for (const node of NODES) {
         const card = await BriefDeskE2E.card(page);
@@ -203,7 +226,7 @@ class BriefDeskE2E {
       assert.match(rows[0][5], /Direct agreement with the ZELVORAQ team/);
       assert.deepEqual(rows[1].slice(0, 6), ["Northpine Studio Demo", "Not a fit", "—", "—", "—", "—"]);
       assert.deepEqual(rows[2].slice(0, 6), ["Kalam Copy Demo", "Not a fit", "—", "—", "—", "—"]);
-      assert.deepEqual(await page.$$eval("#comparison-rows tr a", (links) => links.map((a) => a.href)), ["http://127.0.0.1:8080/", "http://127.0.0.1:8082/", "http://127.0.0.1:8083/"]);
+      assert.deepEqual(await page.$$eval("#comparison-rows tr a", (links) => links.map((a) => a.href)), [`${ORIGINS.zelvoraq}/`, `${ORIGINS.northpine}/`, `${ORIGINS.kalam}/`]);
       const answer = (await page.locator("#ns-msgs .ns-msg.bot").last().textContent()).trim();
       report.push(`Final chat answer: "${answer}"`);
       assert.match(answer, /within budget/);
@@ -235,12 +258,41 @@ class BriefDeskE2E {
       const typedUser = typedBody.body.messages.filter((m) => m.role === "user").at(-1).content;
       report.push(`Typed chat message as the model got it: "${typedUser}"`);
       assert.ok(typedUser.includes("[number hidden: it matches your budget]"));
+      // The visitor asks for a discovery call with ZELVORAQ. Brief Desk asks ZELVORAQ's
+      // network after a consent card; its shared request opens ZELVORAQ's own window,
+      // where the visitor types their details. No agent sees them.
+      const beforeCall = llm.bodies.length;
+      await page.fill("#ns-input", "Please request a discovery call with ZELVORAQ.");
+      await page.click("#ns-send");
+      const callCard = await BriefDeskE2E.card(page);
+      assert.ok((await callCard.textContent()).includes("agent.zelvoraq.com"), "The discovery-call card does not name ZELVORAQ's host.");
+      await callCard.getByRole("button", {name: "Allow", exact: true}).click();
+      const prompt = page.locator("#ns-msgs .ns-action-window").last();
+      await prompt.waitFor({timeout: 30000});
+      report.push(`Action window prompt: "${(await prompt.textContent()).replace(/\s+/g, " ").trim().slice(0, 300)}"`);
+      const [popup] = await Promise.all([page.waitForEvent("popup"), prompt.getByRole("button", {name: /^Open/}).click()]);
+      await popup.waitForSelector("form input[name=name]", {timeout: 20000});
+      assert.equal(new URL(popup.url()).origin, ORIGINS.zelvoraq, "The discovery-call window is not on ZELVORAQ's origin.");
+      report.push(`ZELVORAQ window at ${new URL(popup.url()).host}: "${(await popup.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 300)}"`);
+      await popup.fill("form input[name=name]", VISITOR.name);
+      await popup.fill("form input[name=email]", VISITOR.email);
+      await popup.getByRole("button", {name: "Send my request"}).click();
+      await page.waitForFunction(() => /DEMO-001/.test([...document.querySelectorAll("#ns-msgs .ns-msg.bot")].map((m) => m.textContent).join(" ")), null, {timeout: 30000});
+      await page.waitForFunction(() => document.querySelector("#ns-send")?.textContent === "Send", null, {timeout: 30000});
+      const callAnswer = (await page.locator("#ns-msgs .ns-msg.bot").last().textContent()).trim();
+      report.push(`Discovery-call answer: "${callAnswer}"`);
+      assert.match(callAnswer, /DEMO-001/);
+      const callBodies = llm.bodies.slice(beforeCall);
+      assert.ok(callBodies.some((b) => b.agent === "zelvoraq" && FakeLlm.offers(b.body, "website_request_discovery_call")), "ZELVORAQ's shared discovery-call action was not offered to Brief Desk's visitor.");
+      const leaked = callBodies.filter((b) => b.raw.includes(VISITOR.name) || b.raw.includes(VISITOR.email));
+      report.push(`Model requests during the discovery call: ${callBodies.length}; containing the visitor's name or email: ${leaked.length}`);
+      assert.equal(leaked.length, 0, "The model got the visitor's name or email.");
       const allowCalls = llm.bodies.length;
       await page.context().close();
 
       // 2. Don't send for Northpine only: 390 px phone.
       const before = {zelvoraq: await count("zelvoraq"), northpine: await count("northpine"), kalam: await count("kalam")};
-      const phone = await BriefDeskE2E.open(browser, {width: 390, height: 844});
+      const phone = await BriefDeskE2E.open(browser, {width: 390, height: 844}, routes);
       await BriefDeskE2E.submitBrief(phone);
       for (const node of NODES) {
         const card = await BriefDeskE2E.card(phone);
@@ -263,7 +315,7 @@ class BriefDeskE2E {
       await phone.context().close();
 
       // 3. Allow all again on the phone, for the phone screenshot with three filled rows.
-      const phone2 = await BriefDeskE2E.open(browser, {width: 390, height: 844});
+      const phone2 = await BriefDeskE2E.open(browser, {width: 390, height: 844}, routes);
       await BriefDeskE2E.submitBrief(phone2);
       for (const node of NODES) {
         await (await BriefDeskE2E.card(phone2)).getByRole("button", {name: "Allow", exact: true}).click();
@@ -293,6 +345,11 @@ class BriefDeskE2E {
         const requests = llm.bodies.filter((b) => b.agent === node.key).map((b) => b.body.messages.find((m) => m.role === "user")?.content);
         report.push(`Request ${node.label}'s agent got: "${[...new Set(requests)].join(" | ")}"`);
       }
+      // The hosted configuration held: nothing outside the mapped sites was fetched, and
+      // no page broke its Content-Security-Policy.
+      report.push(`Requests outside the mapped sites: ${routes.blocked.length}; CSP violations: ${routes.violations.length}`);
+      assert.deepEqual(routes.blocked, [], `Requests outside the mapped sites: ${routes.blocked.join(", ")}`);
+      assert.deepEqual(routes.violations, [], `CSP violations: ${routes.violations.join(" | ")}`);
       await writeFile(path.join(out, "llm-bodies.json"), JSON.stringify(llm.bodies.map((b) => b.body), null, 2));
       report.push(`Logs and model request bodies: ${out}`);
       console.log(report.join("\n"));

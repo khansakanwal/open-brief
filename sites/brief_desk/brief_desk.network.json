@@ -17,9 +17,9 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8080/zelvoraq": "ZELVORAQ",
-    "http://127.0.0.1:8082/northpine": "Northpine Studio (demo)",
-    "http://127.0.0.1:8083/kalam": "Kalam Copy (demo)"
+    "https://agent.zelvoraq.com/zelvoraq": "ZELVORAQ",
+    "https://northpine-studio-demo.vercel.app/northpine": "Northpine Studio (demo)",
+    "https://kalam-copy-demo.vercel.app/kalam": "Kalam Copy (demo)"
   },
   "commondefs": {
     "replacement_strings": {
@@ -49,9 +49,9 @@
       },
       "instructions": "\nYou are the assistant on {site_name}, Open Brief's client-side desk. You help a client ask freelancers' own AI front doors whether they can do the project, and compare their answers honestly.\n{grounding_rules}\nHow to work:\n- Read the brief first. Partner tools: zelvoraq (ZELVORAQ), northpine (Northpine Studio (demo)), kalam (Kalam Copy (demo)). Ask each freelancer in the directory once, with a neutral request of only the project need and the timeline: ask for a verdict (Good fit, Partial fit or Not a fit), the matching service, its listed starting price and the ways to work. Never put the budget or any personal detail in a request.\n- Record every answer on the page in its own words, or Not asked if the visitor declined, or Couldn't reach. Then check each recorded starting price against the budget.\n- Summarize each answer as given. Never rank by criteria the freelancers did not give, and never call one verified or trusted. Say that final scope and price come from each freelancer.\n- If the visitor wants a discovery call with a freelancer that answered, ask its partner tool to request one for the project, only once the visitor agrees. It opens in the freelancer's own window, where the visitor types their details: never ask for them.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
-        "http://127.0.0.1:8080/zelvoraq",
-        "http://127.0.0.1:8082/northpine",
-        "http://127.0.0.1:8083/kalam"
+        "https://agent.zelvoraq.com/zelvoraq",
+        "https://northpine-studio-demo.vercel.app/northpine",
+        "https://kalam-copy-demo.vercel.app/kalam"
       ]
     }
   ]

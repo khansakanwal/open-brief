@@ -68,9 +68,8 @@ opens no dialog.
 | `request_discovery_call` | irreversible, `confirmsInWindow` | `DiscoveryCallWindow.CALLERS` |
 
 **The write caller list (single config point):** `DiscoveryCallWindow.CALLERS` in
-`bridge/discovery-call-window.js`, currently `["http://localhost:8081"]`, the planned
-local Brief Desk. It is never `"*"`, and a test enforces this. Before hosting, replace it
-with the callers' https origins.
+`bridge/discovery-call-window.js`, currently `["https://openbrief-desk.vercel.app"]`, the
+hosted Brief Desk. It is never `"*"`, and a test enforces this.
 
 The shared write takes only `projectSummary` and an optional `preferredContact`. The
 visitor types their name, email and WhatsApp number in ZELVORAQ's own window, checked by

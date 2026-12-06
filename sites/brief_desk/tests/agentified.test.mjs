@@ -21,12 +21,12 @@ const BUDGET_ACTION = "check_budget";
 const RECORD_ACTION = "record_freelancer_answer";
 const CLEAR_ACTION = "clear_comparison";
 // The page's address in these tests, as served locally (linking.md, "Two linked sites").
-const BASE = "http://localhost:8081";
+const BASE = "https://openbrief-desk.vercel.app";
 // The one freelancer in the directory, and the host the runtime names it by.
-const ZELVORAQ = "http://127.0.0.1:8080/zelvoraq";
-// The two fictional demo nodes made with the Open Brief Kit (on 127.0.0.1, like ZELVORAQ: see DESIGN_NOTES.md).
-const NORTHPINE = "http://127.0.0.1:8082/northpine";
-const KALAM = "http://127.0.0.1:8083/kalam";
+const ZELVORAQ = "https://agent.zelvoraq.com/zelvoraq";
+// The two fictional demo nodes made with the Open Brief Kit, each on its own public origin (see DESIGN_NOTES.md).
+const NORTHPINE = "https://northpine-studio-demo.vercel.app/northpine";
+const KALAM = "https://kalam-copy-demo.vercel.app/kalam";
 const DEMO_ENTRIES = [
   {
     name: "Northpine Studio (demo)",
@@ -41,7 +41,7 @@ const DEMO_ENTRIES = [
     demo: true,
   },
 ];
-const ZELVORAQ_HOST = "127.0.0.1:8080";
+const ZELVORAQ_HOST = "agent.zelvoraq.com";
 // Most characters one model call may send: the system prompt and every tool definition.
 const CALL_BUDGET = 16000;
 // The budget the tests type. No ZELVORAQ price and no number in the brief equals it.
@@ -471,7 +471,7 @@ class BriefDeskTest {
     }
     const loaded = await BriefDeskTest.load();
     const ctx = BriefDeskTest.context(loaded, await BriefDeskTest.registry(), new ScriptedModel([]));
-    const pages = ["http://127.0.0.1:8080/", "http://127.0.0.1:8082/", "http://127.0.0.1:8083/"];
+    const pages = ["https://agent.zelvoraq.com/", "https://northpine-studio-demo.vercel.app/", "https://kalam-copy-demo.vercel.app/"];
     for (const [index, entry] of App.freelancers().entries()) {
       const tool = await BriefDeskTest.tool(loaded, ctx, entry.tool);
       assert.ok(tool && tool.kind === "remote" && tool.url === entry.networkUrl, `The runtime has no partner tool ${entry.tool}.`);
@@ -593,11 +593,11 @@ class BriefDeskTest {
         description: "AI agents, business automation, AI-powered websites and e-commerce for small businesses.",
         networkUrl: ZELVORAQ,
         tool: "zelvoraq",
-        page: "http://127.0.0.1:8080/",
+        page: "https://agent.zelvoraq.com/",
         demo: false,
       },
-      {...DEMO_ENTRIES[0], tool: "northpine", page: "http://127.0.0.1:8082/"},
-      {...DEMO_ENTRIES[1], tool: "kalam", page: "http://127.0.0.1:8083/"},
+      {...DEMO_ENTRIES[0], tool: "northpine", page: "https://northpine-studio-demo.vercel.app/"},
+      {...DEMO_ENTRIES[1], tool: "kalam", page: "https://kalam-copy-demo.vercel.app/"},
     ].map((entry) => ({name: entry.name, description: entry.description, networkUrl: entry.networkUrl, tool: entry.tool, page: entry.page, demo: entry.demo})));
     assert.deepEqual(receipt.result.comparison, []);
     BriefDeskTest.assertNoBudget(JSON.stringify(receipt.result), "get_brief's result");
@@ -701,7 +701,7 @@ class BriefDeskTest {
       row: {
         freelancer: "ZELVORAQ",
         networkUrl: ZELVORAQ,
-        page: "http://127.0.0.1:8080/",
+        page: "https://agent.zelvoraq.com/",
         demo: false,
         verdict: "Good fit",
         service: "AI Agent Development",
@@ -722,7 +722,7 @@ class BriefDeskTest {
       "Open their page",
     ]]);
     const link = document.getElementById("comparison-rows").children[0].children.at(-1).children[0];
-    assert.equal(link.href, "http://127.0.0.1:8080/");
+    assert.equal(link.href, "https://agent.zelvoraq.com/");
     assert.equal(document.getElementById("comparison-table").hidden, false);
     assert.equal(document.getElementById("comparison-empty").hidden, true);
     assert.equal(document.getElementById("clear-comparison").disabled, false);
@@ -937,7 +937,7 @@ class BriefDeskTest {
     assert.equal(ctx.cards.length, 1);
     assert.equal(ctx.sent.length, 0, "A request reached ZELVORAQ after the visitor declined.");
     const declined = model.calls[2].messages.at(-1).content;
-    assert.match(declined, /^The user declined to contact 127\.0\.0\.1:8080\./);
+    assert.match(declined, /^The user declined to contact agent\.zelvoraq\.com\./);
     assert.equal(JSON.parse(model.calls[3].messages.at(-1).content).result.ok, true);
     assert.deepEqual(BriefDeskTest.shownRows(), [["ZELVORAQ", "Not asked", "—", "—", "—", "—", "Open their page"]]);
   }
@@ -995,10 +995,10 @@ class BriefDeskTest {
       return options;
     };
     AssistantMount.guard(engine, BASE);
-    const partner = {entry: {base: "http://127.0.0.1:8080/", name: "request_discovery_call"}, args: {projectSummary: "WhatsApp booking agent, budget $800"}};
+    const partner = {entry: {base: "https://agent.zelvoraq.com/", name: "request_discovery_call"}, args: {projectSummary: "WhatsApp booking agent, budget $800"}};
     await assert.rejects(engine.actions.execute([partner], BriefDeskTest.approve, "x"), {message: AssistantMount.BLOCKED});
     assert.equal(ran.length, 0, "A partner action ran with the budget in its arguments.");
-    const clean = {entry: {base: "http://127.0.0.1:8080/", name: "request_discovery_call"}, args: {projectSummary: "WhatsApp booking agent for a dental clinic"}};
+    const clean = {entry: {base: "https://agent.zelvoraq.com/", name: "request_discovery_call"}, args: {projectSummary: "WhatsApp booking agent for a dental clinic"}};
     await engine.actions.execute([clean], BriefDeskTest.approve, "x");
     // This page's own action: nothing leaves the page, so it is not stopped.
     const own = {entry: {base: `${BASE}/`, name: "check_budget"}, args: {starting_price_usd: 800}};
@@ -1147,7 +1147,7 @@ class BriefDeskTest {
       return false;
     };
     document.provide("#ns-input", [new StubElement("input")]);
-    const item = {action: "request_discovery_call", origin: "http://127.0.0.1:8080", effect: "irreversible", arguments: {projectSummary: "WhatsApp booking agent"}};
+    const item = {action: "request_discovery_call", origin: "https://agent.zelvoraq.com", effect: "irreversible", arguments: {projectSummary: "WhatsApp booking agent"}};
     const dialogs = document.body.children.length;
     assert.equal(await AssistantMount.review([item]), false);
     assert.equal(document.body.children.length, dialogs);

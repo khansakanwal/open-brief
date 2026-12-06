@@ -168,7 +168,7 @@ export class App {
       "mode": "light"
     },
     "allowedWriteCallers": [
-      "http://localhost:8081"
+      "https://openbrief-desk.vercel.app"
     ],
     "sampleQueries": [
       "What does Kalam Copy offer, and what are the listed prices?",

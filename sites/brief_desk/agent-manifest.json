@@ -25,9 +25,9 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8080",
-    "http://127.0.0.1:8082",
-    "http://127.0.0.1:8083"
+    "https://agent.zelvoraq.com",
+    "https://northpine-studio-demo.vercel.app",
+    "https://kalam-copy-demo.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",

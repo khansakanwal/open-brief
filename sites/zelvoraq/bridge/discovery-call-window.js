@@ -18,12 +18,11 @@ import { App } from "../script.js";
 export class DiscoveryCallWindow {
   /**
    * THE ALLOWED CALLERS: the only sites whose assistants may open this window, as exact
-   * origins with the port. Never "*". These are local development origins for now
-   * (the Brief Desk demo is planned on http://localhost:8081). Replace them with the
-   * callers' https origins before hosting. See DESIGN_NOTES.md.
+   * origins (with the port, if any). Never "*". Today that is the public Brief Desk.
+   * See DESIGN_NOTES.md.
    */
   static CALLERS = [
-    "http://localhost:8081",
+    "https://openbrief-desk.vercel.app",
   ];
 
   /**

@@ -259,7 +259,7 @@
   },
   "demo": false,
   "allowedWriteCallers": [
-    "http://localhost:8081"
+    "https://openbrief-desk.vercel.app"
   ],
   "howWeWork": [
     "Every service is a one-time build that you own outright. It is not a subscription.",

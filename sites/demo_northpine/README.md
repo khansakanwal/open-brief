@@ -39,11 +39,17 @@ else. Serve `runtime/sandbox-worker.js` with
 Do not block framing for `bridge/`: callers load `bridge/action-bridge.html` in a
 hidden frame. Use HTTPS.
 
+The pages (`/`, `index.html` and `bridge/action-bridge.html`) also get a strict
+Content-Security-Policy, because your visitors' keys live on this site: only this site's
+own scripts run, model calls may go to any https router (or one on the visitor's own
+computer), and plugins are blocked. `_headers` and `vercel.json` already set it. If you
+add a script or a font from another site, add that site to the policy.
+
 ## Who may open your call-request window
 
 Reads (your profile and the service match) are shared with every site. The
 discovery call request is shared only with these exact origins (`allowedWriteCallers`
-in `kit-profile.json`): `http://localhost:8081`. Never `*`. To change them, edit
+in `kit-profile.json`): `https://openbrief-desk.vercel.app`. Never `*`. To change them, edit
 `kit-profile.json` and generate the site again.
 
 ## What the assistant will and will not do
