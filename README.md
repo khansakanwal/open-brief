@@ -82,3 +82,9 @@ node e2e/kit_page.e2e.mjs                                    # kit page builds t
 
 Built on the agentic-web MVP spec and the `agentify-website` skill by Cognizant AI Labs
 (Apache License 2.0, vendored in `vendor-agentic-web/`).
+
+## License
+
+Open Brief is open source under the [Apache License 2.0](LICENSE).
+Copyright 2026 Khansa Kanwal (ZELVORAQ).
+The vendored `agentify-website` skill keeps its own Apache 2.0 license in `vendor-agentic-web/`.
