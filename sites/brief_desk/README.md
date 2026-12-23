@@ -44,13 +44,22 @@ addresses without the internet (see the root README).
   already recorded from a freelancer's answer. `site.js` also stops, in code, any partner
   request or shared partner action that holds the budget figure, and hides the figure from
   chat messages before the model gets them.
-- The assistant runs in your browser with your own LLM key (hosted Otari and
-  `alibaba/qwen3.8-flash` by default). Your messages and the brief's description and
-  timeline go to the LLM provider you choose. The key stays in this browser, for this
-  site only, and is never sent to a freelancer site. On `localhost` the runtime also keeps
-  the key in a cookie that other local pages on that host name can read, so use a key with
-  a low spending limit there. Afterwards, select **Delete setup** under **Advanced
-  settings (optional)** and close the tab.
+- **No key needed to try it.** By default the assistant uses Brief Desk's free model,
+  paid for by this site: `agent-manifest.json` names `https://openbrief-desk.vercel.app/api/v1`
+  as a publisher-funded router, and ⚙ AI model settings says "paid for by this site, no key
+  needed". That router (`api/v1/chat/completions.mjs`, a Vercel function) adds the site's
+  OpenRouter key from a server secret and serves the declared `alibaba/qwen3.8-flash` with
+  OpenRouter's `qwen/qwen4-35b-a3b` (or `OPENROUTER_MODEL`). Its limits: Brief Desk's own
+  origin only, the declared model only, a request-size and reply-length cap, a per-visitor
+  and daily call count, and a hard credit limit set on the key itself. When a limit is
+  reached the chat says so and suggests adding your own key. Your messages and the brief's
+  description and timeline go to OpenRouter; the budget never does.
+- **Or use your own key.** Add it in ⚙ AI model settings and the chat moves to hosted Otari
+  (`alibaba/qwen3.8-flash` by default) or the provider you choose; your key is never sent to
+  the free router. The key stays in this browser, for this site only, and is never sent to a
+  freelancer site. On `localhost` the runtime also keeps the key in a cookie that other local
+  pages on that host name can read, so use a key with a low spending limit there.
+  Afterwards, select **Delete setup** under **Advanced settings (optional)** and close the tab.
 - The hosted pages send a strict Content-Security-Policy (`vercel.json`): only this site's
   own scripts run, and frames come only from this site and the three freelancer origins.
 
