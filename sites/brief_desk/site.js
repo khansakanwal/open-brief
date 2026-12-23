@@ -66,9 +66,10 @@ export class AssistantMount {
       AssistantMount.guard(booted.engine, new URL(document.URL).origin);
       AssistantMount.watchReplies(booted.engine.trace);
       App.onBriefSaved = AssistantMount.askFreelancers;
-      // Without a key the chat cannot answer yet. This is the same test as the
+      // Without a key the chat cannot answer yet, unless the site pays for the model
+      // (agent-manifest.json, llm_router.publisher_funded). This is the same test as the
       // runtime's "API key required" badge in runtime/ui.js.
-      const needsKey = !booted.engine.mockLLM
+      const needsKey = !booted.engine.mockLLM && !booted.engine.publisherFundedLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
