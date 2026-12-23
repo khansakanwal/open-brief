@@ -94,12 +94,13 @@ checks below.
 
 ```shell
 (cd sites/zelvoraq && node --test "tests/*.test.mjs")        # 26 tests
-(cd sites/brief_desk && node --test "tests/*.test.mjs")      # 24 tests
+(cd sites/brief_desk && node --test "tests/*.test.mjs")      # 31 tests
 (cd sites/demo_northpine && node --test "tests/*.test.mjs")  # 27 tests
 (cd sites/demo_kalam && node --test "tests/*.test.mjs")      # 27 tests
 node --test kit/tests/*.test.mjs                             # 11 tests
 node kit/sync-kit-page.mjs --check
 node e2e/brief_desk.e2e.mjs                                  # full client flow and discovery call, budget never leaks
+node e2e/brief_desk_free_model.e2e.mjs                       # same flow with no key, through the free (site-paid) model router
 node e2e/nodes.e2e.mjs                                       # each freelancer page's own assistant
 node e2e/kit_page.e2e.mjs                                    # kit page builds the same site as the CLI
 ```

@@ -114,5 +114,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/v1/chat/completions.mjs": {
+      "maxDuration": 60
+    }
+  }
 }
