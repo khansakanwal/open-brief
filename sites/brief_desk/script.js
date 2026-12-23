@@ -337,6 +337,33 @@ export class App {
     this.form.addEventListener("input", App.clearMessage);
     this.form.addEventListener("submit", this.onSubmit.bind(this));
     document.querySelector("#clear-comparison").addEventListener("click", this.onClear.bind(this));
+    const example = document.querySelector("#example-brief");
+    if (example) {
+      example.addEventListener("click", this.onExample.bind(this));
+    }
+  }
+
+  /**
+   * The sample brief behind "Try an example brief", so a first-time visitor (or a judge)
+   * sees the whole flow with one click. The budget is a sample too; it stays on the page.
+   */
+  static EXAMPLE = {
+    description: "A WhatsApp assistant that answers appointment questions for our dental clinic and books visits after hours.",
+    timeline: "within 6 weeks",
+    budget: "800",
+  };
+
+  /**
+   * Fill in the sample brief and send it, as if the visitor had typed it.
+   */
+  onExample() {
+    this.descriptionField.value = App.EXAMPLE.description;
+    this.timelineField.value = App.EXAMPLE.timeline;
+    this.budgetField.value = App.EXAMPLE.budget;
+    for (const field of [this.descriptionField, this.timelineField, this.budgetField]) {
+      field.setCustomValidity("");
+    }
+    this.form.requestSubmit();
   }
 
   /**

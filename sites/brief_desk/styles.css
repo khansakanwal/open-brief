@@ -167,6 +167,9 @@ small:where(:not(#agent-app *)) { display: block; margin-top: 6px; color: var(--
 .button:disabled { opacity: 0.5; cursor: default; }
 .button-ghost:disabled:hover { background: transparent; color: var(--teal); border-color: var(--line); }
 
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.example-hint { display: block; margin-top: 8px; color: var(--muted); }
+
 /* Directory */
 .directory { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 0; padding: 0; }
 .freelancer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
