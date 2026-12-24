@@ -1305,7 +1305,7 @@ class FrontDoorTest {
    * sandbox worker's policy.
    */
   static async testHostingHeaders() {
-    const publicFiles = ["/agent-manifest.json", `/${NETWORK_NAME}.network.json`, "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"];
+    const publicFiles = ["/agent-manifest.json", `/${NETWORK_NAME}.network.json`, "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json", "/.well-known/open-brief-identity.json"];
     const headers = await readFile(new URL("../_headers", import.meta.url), "utf8");
     for (const file of publicFiles) {
       assert.ok(headers.includes(`${file}\n  Access-Control-Allow-Origin: *`), `_headers misses ${file}.`);
@@ -1315,6 +1315,15 @@ class FrontDoorTest {
     const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
     assert.deepEqual(vercel.headers.filter((h) => h.headers[0].key === "Access-Control-Allow-Origin").map((h) => h.source), publicFiles);
     await readFile(new URL("../.nojekyll", import.meta.url), "utf8");
+    // The identity file says only what the profile says: name, links and same-owner sites.
+    const identity = JSON.parse(await readFile(new URL("../.well-known/open-brief-identity.json", import.meta.url), "utf8"));
+    assert.deepEqual(identity, {
+      version: 1,
+      name: KIT_PROFILE.name.trim(),
+      demo: KIT_PROFILE.demo,
+      links: KIT_PROFILE.links.map((link) => ({label: link.label.trim(), url: link.url.trim()})),
+      sameOwnerSites: KIT_PROFILE.sameOwnerSites || [],
+    });
   }
 }
 
