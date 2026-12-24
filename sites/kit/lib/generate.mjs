@@ -49,7 +49,30 @@ export function publicJsonFiles(network) {
     "/agent-mcp.json",
     "/.well-known/nsdeploy.json",
     "/.well-known/nsdeploy-agent.json",
+    IDENTITY_FILE,
   ];
+}
+
+/**
+ * Where a site publishes its identity: its name, the profiles it lists and the other
+ * origins its owner controls. Brief Desk reads it from the site's own origin.
+ */
+export const IDENTITY_FILE = "/.well-known/open-brief-identity.json";
+
+/**
+ * Make the identity file a site publishes (IDENTITY_FILE).
+ *
+ * :param profile: The normalized profile.
+ * :return: The file's JSON text.
+ */
+export function identityFile(profile) {
+  return `${JSON.stringify({
+    version: 1,
+    name: profile.name,
+    demo: profile.demo,
+    links: profile.links,
+    sameOwnerSites: profile.sameOwnerSites || [],
+  }, null, 2)}\n`;
 }
 
 /**
@@ -548,6 +571,7 @@ export async function generateSite(input, sources) {
   files.set("agent-manifest.json", `${JSON.stringify(manifestObject, null, 2)}\n`);
   files.set("links.json", `${JSON.stringify({version: 1, networks: {[network]: {}}}, null, 2)}\n`);
   files.set("kit-profile.json", `${JSON.stringify(input, null, 2)}\n`);
+  files.set(IDENTITY_FILE.slice(1), identityFile(profile));
   files.set("_headers", headersFile(network));
   files.set("vercel.json", vercelFile(network));
   // GitHub Pages skips folders that start with "." (such as .well-known) unless this exists.

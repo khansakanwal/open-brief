@@ -16,6 +16,7 @@ export const ORIGINS = {
   northpine: "https://northpine-studio-demo.vercel.app",
   kalam: "https://kalam-copy-demo.vercel.app",
   brief_desk: "https://openbrief-desk.vercel.app",
+  zelvoraq_main: "https://www.zelvoraq.com",
   kit: "https://openbrief-kit.vercel.app",
 };
 
@@ -32,7 +33,8 @@ export class ProductionRoutes {
   /**
    * :param root: The repository root.
    * :param sites: A list of {origin, port, folder}, where folder is null for a service
-   *   that is not a site (such as the stand-in model), whose own headers are kept.
+   *   that is not a site (such as the stand-in model), whose own headers are kept, or
+   *   {origin, files} for a stand-in site that serves only the given files by path.
    */
   constructor(root, sites) {
     this.root = root;
@@ -99,6 +101,14 @@ export class ProductionRoutes {
         await route.abort();
         return;
       }
+      if (site.files) {
+        // A stand-in for a public site that is not in this repository: fixed files only.
+        const body = site.files[url.pathname];
+        await route.fulfill(body === undefined
+          ? {status: 404, body: "Not found"}
+          : {status: 200, body: body, headers: {"content-type": "application/json", "access-control-allow-origin": "*"}});
+        return;
+      }
       const local = `http://127.0.0.1:${site.port}${url.pathname}${url.search}`;
       const response = await route.fetch({url: local});
       let headers = response.headers();
@@ -110,3 +120,14 @@ export class ProductionRoutes {
     });
   }
 }
+
+/**
+ * The identity file www.zelvoraq.com publishes (the ZELVORAQ website repository): it names
+ * agent.zelvoraq.com back, so Brief Desk can confirm the two sites have one owner.
+ */
+export const ZELVORAQ_MAIN_IDENTITY = {
+  origin: ORIGINS.zelvoraq_main,
+  files: {
+    "/.well-known/open-brief-identity.json": JSON.stringify({version: 1, name: "ZELVORAQ", demo: false, links: [], sameOwnerSites: [ORIGINS.zelvoraq]}),
+  },
+};
