@@ -76,6 +76,10 @@ export class App {
     this.rows = [];
     // The latest answer text each freelancer's own agent gave for this brief.
     this.replies = new Map();
+    // What each freelancer site says about itself, by network URL (see checkIdentity).
+    this.identities = new Map();
+    // Reads a public JSON file; tests replace it.
+    this.fetchJson = App.fetchJson;
     this.form = document.querySelector("#brief-form");
     this.descriptionField = document.querySelector("#brief-description");
     this.timelineField = document.querySelector("#brief-timeline");
@@ -114,6 +118,89 @@ export class App {
       node.className = className;
     }
     return node;
+  }
+
+  /**
+   * Where a freelancer site publishes who it is: its name, the profiles it lists and the
+   * other sites its owner controls (written by the Open Brief Kit).
+   */
+  static IDENTITY_PATH = "/.well-known/open-brief-identity.json";
+
+  /**
+   * Limits for an identity file, which another site writes.
+   */
+  static IDENTITY_LIMITS = {bytes: 20000, links: 8, sites: 5, label: 40};
+
+  /**
+   * Check a freelancer site's identity once it has answered (the visitor already agreed to
+   * contact that site). Tests of other parts turn this off.
+   */
+  static checkIdentityOnAnswer = true;
+
+  /**
+   * Read a public JSON file from another site: no cookies, no redirects, small files only.
+   * Nothing about the visitor's brief is sent.
+   *
+   * :param url: The https address.
+   * :return: The parsed JSON.
+   * :raises Error: When the file cannot be read or is too large.
+   */
+  static async fetchJson(url) {
+    const response = await fetch(url, {credentials: "omit", cache: "no-store", redirect: "error"});
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const text = await response.text();
+    if (text.length > App.IDENTITY_LIMITS.bytes) {
+      throw new Error("The file is too large.");
+    }
+    return JSON.parse(text);
+  }
+
+  /**
+   * Whether a value is an https origin with nothing after it, such as "https://example.com".
+   *
+   * :param value: The value.
+   * :return: True or false.
+   */
+  static isOrigin(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && url.origin === value;
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Keep only the parts of an identity file Brief Desk can show safely: https links with
+   * short labels, and https origins. Everything else is dropped.
+   *
+   * :param data: The parsed file.
+   * :return: {name, links, sameOwnerSites}, or null when it is not an identity file.
+   */
+  static readIdentity(data) {
+    if (!data || typeof data !== "object" || data.version !== 1 || typeof data.name !== "string") {
+      return null;
+    }
+    const links = [];
+    for (const link of Array.isArray(data.links) ? data.links : []) {
+      if (links.length >= App.IDENTITY_LIMITS.links || !link || typeof link.label !== "string") {
+        continue;
+      }
+      try {
+        const url = new URL(link.url);
+        if (url.protocol === "https:") {
+          links.push({label: link.label.trim().slice(0, App.IDENTITY_LIMITS.label), url: url.href});
+        }
+      } catch {
+        // Not a web address: left out.
+      }
+    }
+    const sites = (Array.isArray(data.sameOwnerSites) ? data.sameOwnerSites : [])
+      .filter(App.isOrigin)
+      .slice(0, App.IDENTITY_LIMITS.sites);
+    return {name: data.name.trim().slice(0, 80), links: links, sameOwnerSites: sites};
   }
 
   /**
@@ -609,6 +696,9 @@ export class App {
     kept.push(row);
     this.rows = kept;
     this.renderComparison();
+    if (App.checkIdentityOnAnswer && App.ANSWERED.includes(row.verdict)) {
+      this.checkIdentity(row.networkUrl);
+    }
     return {
       ok: true,
       row: App.copy(row),
@@ -686,6 +776,103 @@ export class App {
   }
 
   /**
+   * Check who a freelancer site says it is, once per site, and show the result.
+   *
+   * The page's own code does this, not the assistant. It reads the identity file from the
+   * site's own origin, then asks each other site it names whether that site names it back
+   * (a two-way link). Profiles elsewhere, such as Fiverr, are only listed:
+   * Brief Desk cannot check them.
+   *
+   * :param networkUrl: The freelancer's network URL from the directory.
+   * :return: The result: {state: "ok", origin, host, name, links, sites} or {state: "none", host}.
+   */
+  async checkIdentity(networkUrl) {
+    const known = this.identities.get(networkUrl);
+    if (known) {
+      return known.done;
+    }
+    const origin = new URL(networkUrl).origin;
+    const host = new URL(networkUrl).host;
+    const entry = {state: "checking", host: host};
+    entry.done = (async () => {
+      let identity = null;
+      try {
+        identity = App.readIdentity(await this.fetchJson(`${origin}${App.IDENTITY_PATH}`));
+      } catch {
+        identity = null;
+      }
+      if (!identity) {
+        return {state: "none", host: host};
+      }
+      const sites = [];
+      for (const site of identity.sameOwnerSites) {
+        let confirmed = false;
+        try {
+          const other = App.readIdentity(await this.fetchJson(`${site}${App.IDENTITY_PATH}`));
+          confirmed = Boolean(other && other.sameOwnerSites.includes(origin));
+        } catch {
+          confirmed = false;
+        }
+        sites.push({origin: site, host: new URL(site).host, confirmed: confirmed});
+      }
+      return {state: "ok", origin: origin, host: host, name: identity.name, links: identity.links, sites: sites};
+    })();
+    this.identities.set(networkUrl, entry);
+    this.renderDirectory();
+    this.renderComparison();
+    const result = await entry.done;
+    Object.assign(entry, result);
+    this.renderDirectory();
+    this.renderComparison();
+    return result;
+  }
+
+  /**
+   * Show what Brief Desk found about a freelancer site.
+   *
+   * :param networkUrl: The freelancer's network URL.
+   * :param short: True for the one-line form used in the comparison table.
+   * :return: The element, or null before any check.
+   */
+  identityView(networkUrl, short) {
+    const identity = this.identities.get(networkUrl);
+    if (!identity) {
+      return null;
+    }
+    const box = App.element("div", undefined, short ? "identity identity-short" : "identity");
+    if (identity.state === "checking") {
+      box.append(App.element("span", `Checking ${identity.host}…`));
+      return box;
+    }
+    const domain = App.element("p", undefined, "identity-domain");
+    domain.append("Answers from ", App.element("strong", identity.host), ", its own site");
+    box.append(domain);
+    if (identity.state !== "ok") {
+      box.append(App.element("p", "This site publishes no identity file.", "identity-note"));
+      return box;
+    }
+    for (const site of identity.sites) {
+      box.append(site.confirmed
+        ? App.element("p", `✓ Confirmed by ${site.host}, which lists this site back`, "identity-confirmed")
+        : App.element("p", `Names ${site.host}, which does not confirm it`, "identity-note"));
+    }
+    if (short) {
+      return box;
+    }
+    if (identity.links.length) {
+      const list = App.element("p", "Profiles it lists: ", "identity-links");
+      identity.links.forEach((link, index) => {
+        const anchor = App.element("a", link.label);
+        anchor.href = link.url;
+        anchor.rel = "noopener noreferrer nofollow";
+        list.append(index ? ", " : "", anchor);
+      });
+      box.append(list, App.element("p", "Brief Desk did not check these other sites.", "identity-note"));
+    }
+    return box;
+  }
+
+  /**
    * List the directory's freelancers, each with its own page and network URL.
    */
   renderDirectory() {
@@ -701,7 +888,17 @@ export class App {
       link.rel = "noopener";
       const network = App.element("p", undefined, "network");
       network.append("Agent network: ", App.element("code", entry.networkUrl));
-      item.append(heading, App.element("p", entry.description), network, link);
+      item.append(heading, App.element("p", entry.description), network);
+      const identity = this.identityView(entry.networkUrl, false);
+      if (identity) {
+        item.append(identity);
+      } else {
+        const check = App.element("button", "Check who runs this site", "button-ghost identity-check");
+        check.type = "button";
+        check.addEventListener("click", () => this.checkIdentity(entry.networkUrl));
+        item.append(check);
+      }
+      item.append(link);
       items.push(item);
     }
     document.querySelector("#directory-list").replaceChildren(...items);
@@ -722,6 +919,10 @@ export class App {
       name.textContent = App.displayName(row.freelancer, row.demo);
       if (row.demo) {
         name.append(" ", App.element("span", "Demo", "badge"));
+      }
+      const identity = this.identityView(row.networkUrl, true);
+      if (identity) {
+        name.append(identity);
       }
       const verdict = App.element("td");
       verdict.setAttribute("data-label", "Verdict");
