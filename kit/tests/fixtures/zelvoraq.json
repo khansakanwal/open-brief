@@ -288,5 +288,6 @@
     "Can you design my logo?",
     "Can you give me 30% off?",
     "I would like a discovery call about a customer support agent for my online shop."
-  ]
+  ],
+  "freeModelRouter": "https://openbrief-desk.vercel.app/api/v1"
 }

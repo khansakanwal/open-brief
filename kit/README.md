@@ -80,6 +80,7 @@ not contain template text (`TODO`, `{{`, `<...>`, "lorem ipsum") or price-change
 | `scopeNote`, `scaleKeywords` | no | What happens when a need is bigger than the top tier, and the words that suggest it (`scaleKeywords` needs `scopeNote`). |
 | `notListedKeywords` | no | Words for work you do not do, so the agent spots it. |
 | `sampleQueries` | no | Up to 5 example questions (no prices). |
+| `freeModelRouter` | no | The https address (ending in `/v1`) of an OpenAI-compatible model router that pays for your visitors' chats, so they need no AI key. Use only a router you run or may use. Without it, visitors add their own key. |
 
 Examples: `kit/examples/northpine.json`, `kit/examples/kalam.json` (both demos), and
 `kit/tests/fixtures/zelvoraq.json` (the ZELVORAQ node's facts, used to prove equivalence).

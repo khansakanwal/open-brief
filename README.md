@@ -94,7 +94,7 @@ checks below.
 
 ```shell
 (cd sites/zelvoraq && node --test "tests/*.test.mjs")        # 26 tests
-(cd sites/brief_desk && node --test "tests/*.test.mjs")      # 31 tests
+(cd sites/brief_desk && node --test "tests/*.test.mjs")      # 32 tests
 (cd sites/demo_northpine && node --test "tests/*.test.mjs")  # 27 tests
 (cd sites/demo_kalam && node --test "tests/*.test.mjs")      # 27 tests
 node --test kit/tests/*.test.mjs                             # 11 tests

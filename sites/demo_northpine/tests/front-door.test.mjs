@@ -984,7 +984,14 @@ class FrontDoorTest {
     assert.ok(!instructions.includes("Partner tools ask another site's assistant"), "This network calls no partner site, so it has no partner rules.");
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
     assert.deepEqual(loaded.manifest.allowed_peers, []);
-    assert.equal(loaded.manifest.llm_router.publisher_funded, undefined, "publisher_funded stays off.");
+    if (KIT_PROFILE.freeModelRouter) {
+      // The site pays for its visitors' chats, and a visitor's own key goes elsewhere.
+      assert.equal(loaded.manifest.llm_router.publisher_funded, true);
+      assert.equal(loaded.manifest.llm_router.base_url, KIT_PROFILE.freeModelRouter.replace(/\/$/, ""));
+      assert.notEqual(loaded.manifest.llm_router.byok_router, loaded.manifest.llm_router.base_url);
+    } else {
+      assert.equal(loaded.manifest.llm_router.publisher_funded, undefined, "Without freeModelRouter, publisher_funded stays off.");
+    }
     assert.ok(instructions.includes("This site cannot take payment, change prices, quote a final price, promise a timeline or a result, state delivery times"));
     assert.ok(instructions.includes("It has no testimonials, client names, case studies, results or statistics: say so if asked."));
     for (const verdict of ["Good fit", "Partial fit", "Not a fit"]) {

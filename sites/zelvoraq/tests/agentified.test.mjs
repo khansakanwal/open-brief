@@ -495,7 +495,10 @@ class ZelvoraqSiteTest {
     assert.ok(!instructions.includes("Partner tools ask another site's assistant"), "This network calls no partner site, so it has no partner rules.");
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
     assert.deepEqual(loaded.manifest.allowed_peers, []);
-    assert.equal(loaded.manifest.llm_router.publisher_funded, undefined, "publisher_funded stays off.");
+    // Brief Desk's router pays for this site's chats too, and a visitor's own key goes elsewhere.
+    assert.equal(loaded.manifest.llm_router.publisher_funded, true);
+    assert.equal(loaded.manifest.llm_router.base_url, "https://openbrief-desk.vercel.app/api/v1");
+    assert.equal(loaded.manifest.llm_router.byok_router, "https://api.otari.ai/api/v1");
     // The site's own rules.
     assert.ok(instructions.includes("This site cannot take payment, change prices, quote a final price, promise a timeline or a result, state delivery times"));
     assert.ok(instructions.includes("It has no testimonials, client names, case studies, results or statistics: say so if asked."));

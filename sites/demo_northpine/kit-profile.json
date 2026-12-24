@@ -129,5 +129,6 @@
   "demo": true,
   "allowedWriteCallers": [
     "https://openbrief-desk.vercel.app"
-  ]
+  ],
+  "freeModelRouter": "https://openbrief-desk.vercel.app/api/v1"
 }

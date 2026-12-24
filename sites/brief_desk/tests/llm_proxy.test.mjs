@@ -57,6 +57,22 @@ test("refuses other origins and missing origins", async () => {
   assert.equal(calls.length, 0);
 });
 
+test("serves the three freelancer sites that name this router, and no look-alikes", async () => {
+  const partners = ["https://agent.zelvoraq.com", "https://northpine-studio-demo.vercel.app", "https://kalam-copy-demo.vercel.app"];
+  for (const origin of partners) {
+    const res = await proxy.POST(req(ok, { origin, ip: "203.0.113.20" }));
+    assert.equal(res.status, 200, origin);
+    assert.equal(res.headers.get("Access-Control-Allow-Origin"), origin);
+    await res.text();
+  }
+  assert.equal(calls.length, partners.length);
+  for (const origin of ["https://zelvoraq.com", "http://agent.zelvoraq.com", "https://agent.zelvoraq.com.evil.example", "https://northpine-studio-demo-git-x.vercel.app"]) {
+    const res = await proxy.POST(req(ok, { origin, ip: "203.0.113.21" }));
+    assert.equal(res.status, 403, origin);
+  }
+  assert.equal(calls.length, partners.length);
+});
+
 test("answers the CORS preflight for Brief Desk only", async () => {
   const pre = (origin) => new Request(`${ORIGIN}/api/v1/chat/completions`, { method: "OPTIONS", headers: { Origin: origin } });
   const good = await proxy.OPTIONS(pre(ORIGIN));
