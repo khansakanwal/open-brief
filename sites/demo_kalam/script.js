@@ -170,6 +170,7 @@ export class App {
     "allowedWriteCallers": [
       "https://openbrief-desk.vercel.app"
     ],
+    "freeModelRouter": "https://openbrief-desk.vercel.app/api/v1",
     "sampleQueries": [
       "What does Kalam Copy offer, and what are the listed prices?",
       "Can you help with seo blog writing?",
