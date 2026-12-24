@@ -7,7 +7,7 @@
 // the files build_network.mjs generates from the HOCON and the manifest, made the same
 // way, so a site downloaded from the kit page is complete; the CLI still runs
 // build_network.mjs afterwards and its --check confirms they match.
-import { DEMO_NOTE, contrast, formatUsd, normalizeProfile, textColor, validateProfile } from "./schema.mjs";
+import { BYOK_ROUTER, DEMO_NOTE, contrast, formatUsd, normalizeProfile, textColor, validateProfile } from "./schema.mjs";
 
 /**
  * The kit's version, written into README.md.
@@ -355,11 +355,11 @@ function manifest(profile, frontMan) {
         sample_queries: profile.sampleQueries,
       },
     ],
-    llm_router: {
-      base_url: "https://api.otari.ai/api/v1",
-      mock: false,
-      byok_router: "https://api.otari.ai/api/v1",
-    },
+    // With freeModelRouter the site pays for its visitors' chats (spec §4, publisher_funded),
+    // and a visitor who adds their own key moves to the BYOK router.
+    llm_router: profile.freeModelRouter
+      ? {base_url: profile.freeModelRouter, publisher_funded: true, mock: false, byok_router: BYOK_ROUTER}
+      : {base_url: BYOK_ROUTER, mock: false, byok_router: BYOK_ROUTER},
     allowed_peers: [],
     peer_policy: {
       mode: "closed",

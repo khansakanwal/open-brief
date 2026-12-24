@@ -30,6 +30,7 @@ export const PROFILE_FIELDS = {
   scaleKeywords: "Optional. Words that suggest a need larger than your top tier.",
   notListedKeywords: "Optional. Words for work you do not do (such as \"logo*\"), so the agent spots it.",
   sampleQueries: "Optional. Up to 5 example questions visitors might ask.",
+  freeModelRouter: "Optional. The https address (ending in /v1) of an OpenAI-compatible model router that pays for your visitors' chats, so they need no AI key of their own. Use only a router you run or may use.",
 };
 
 /**
@@ -618,8 +619,19 @@ export function validateProfile(profile) {
       });
     }
   }
+  if (profile.freeModelRouter !== undefined && check.url(profile.freeModelRouter, "freeModelRouter", "freeModelRouter")) {
+    const router = profile.freeModelRouter.trim().replace(/\/$/, "");
+    if (router === BYOK_ROUTER) {
+      check.add("freeModelRouter", `freeModelRouter must be a router that pays for visitors' chats, not ${quote(BYOK_ROUTER)}, where visitors use their own key.`);
+    }
+  }
   return {ok: check.errors.length === 0, errors: check.errors};
 }
+
+/**
+ * The router a visitor's own AI key goes to.
+ */
+export const BYOK_ROUTER = "https://api.otari.ai/api/v1";
 
 /**
  * Format whole US dollars as the page shows them, such as "$1,799".
@@ -696,6 +708,9 @@ export function normalizeProfile(profile) {
   };
   if (profile.scopeNote !== undefined) {
     normalized.scopeNote = trim(profile.scopeNote);
+  }
+  if (profile.freeModelRouter !== undefined) {
+    normalized.freeModelRouter = profile.freeModelRouter.trim().replace(/\/$/, "");
   }
   normalized.sampleQueries = profile.sampleQueries ? trimAll(profile.sampleQueries) : [
     `What does ${name} offer, and what are the listed prices?`,
