@@ -99,6 +99,8 @@ test("bad profiles get one clear message on the right field", () => {
     [(p) => { p.services[0].keywords = ["Logo Design!"]; }, "services.0.keywords.0", /lowercase word/],
     [(p) => { p.sampleQueries = ["Is $500 enough?"]; }, "sampleQueries.0", /must not contain prices/],
     [(p) => { p.scaleKeywords = ["multi-site"]; }, "scaleKeywords", /needs a scopeNote/],
+    [(p) => { p.freeModelRouter = "http://router.example/v1"; }, "freeModelRouter", /https:\/\//],
+    [(p) => { p.freeModelRouter = "https://api.otari.ai/api/v1"; }, "freeModelRouter", /pays for visitors' chats/],
   ];
   for (const [change, pathName, message] of cases) {
     const result = validateProfile(changed(NORTHPINE, change));
