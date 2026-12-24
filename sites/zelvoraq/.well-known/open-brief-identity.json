@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "ZELVORAQ",
+  "demo": false,
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.zelvoraq.com"
+    },
+    {
+      "label": "Fiverr",
+      "url": "https://www.fiverr.com/khansajutt"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/khansa-kanwal-039b40177"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/khansakanwal"
+    }
+  ],
+  "sameOwnerSites": [
+    "https://www.zelvoraq.com"
+  ]
+}
