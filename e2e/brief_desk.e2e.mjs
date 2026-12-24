@@ -30,7 +30,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FakeLlm } from "./fake_llm.mjs";
-import { ORIGINS, ProductionRoutes } from "./production_routes.mjs";
+import { ORIGINS, ProductionRoutes, ZELVORAQ_MAIN_IDENTITY } from "./production_routes.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -161,7 +161,12 @@ class BriefDeskE2E {
    * :return: One list of cell texts per row.
    */
   static rows(page) {
-    return page.$$eval("#comparison-rows tr", (rows) => rows.map((row) => [...row.children].map((cell) => cell.textContent.trim())));
+    // The identity line under a freelancer's name is checked on its own (identity()).
+    return page.$$eval("#comparison-rows tr", (rows) => rows.map((row) => [...row.children].map((cell) => {
+      const copy = cell.cloneNode(true);
+      copy.querySelectorAll(".identity").forEach((node) => node.remove());
+      return copy.textContent.trim();
+    })));
   }
 
   /**
@@ -193,6 +198,7 @@ class BriefDeskE2E {
       {origin: ORIGINS.northpine, port: 8082, folder: "sites/demo_northpine"},
       {origin: ORIGINS.kalam, port: 8083, folder: "sites/demo_kalam"},
       {origin: ORIGINS.brief_desk, port: 8081, folder: "sites/brief_desk"},
+      ZELVORAQ_MAIN_IDENTITY,
       {origin: LLM_ORIGIN, port: LLM_PORT, folder: null},
     ]);
     await routes.load();
@@ -227,6 +233,16 @@ class BriefDeskE2E {
       assert.deepEqual(rows[1].slice(0, 6), ["Northpine Studio Demo", "Not a fit", "—", "—", "—", "—"]);
       assert.deepEqual(rows[2].slice(0, 6), ["Kalam Copy Demo", "Not a fit", "—", "—", "—", "—"]);
       assert.deepEqual(await page.$$eval("#comparison-rows tr a", (links) => links.map((a) => a.href)), [`${ORIGINS.zelvoraq}/`, `${ORIGINS.northpine}/`, `${ORIGINS.kalam}/`]);
+      // Trust: the page's own code checked who answered. ZELVORAQ is confirmed by its main
+      // website; the demos answer from their own domains and list no other sites.
+      await page.waitForFunction(() => document.querySelectorAll("#comparison-rows .identity-domain").length === 3, null, {timeout: 15000});
+      const identities = await page.$$eval("#comparison-rows tr th .identity", (boxes) => boxes.map((box) => box.textContent.replace(/\s+/g, " ").trim()));
+      report.push(`Identity lines: ${JSON.stringify(identities)}`);
+      assert.match(identities[0], /Answers from agent\.zelvoraq\.com, its own site.*Confirmed by www\.zelvoraq\.com/);
+      assert.match(identities[1], /^Answers from northpine-studio-demo\.vercel\.app, its own site$/);
+      const card = (await page.locator("#directory-list li").first().textContent()).replace(/\s+/g, " ");
+      assert.match(card, /Profiles it lists: Website, Fiverr, LinkedIn, GitHub/);
+      assert.match(card, /Brief Desk did not check these other sites\./);
       const answer = (await page.locator("#ns-msgs .ns-msg.bot").last().textContent()).trim();
       report.push(`Final chat answer: "${answer}"`);
       assert.match(answer, /within budget/);

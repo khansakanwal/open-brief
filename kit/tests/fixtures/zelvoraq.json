@@ -250,7 +250,12 @@
     "android app*",
     "game*"
   ],
-  "links": [],
+  "links": [
+    {"label": "Website", "url": "https://www.zelvoraq.com"},
+    {"label": "Fiverr", "url": "https://www.fiverr.com/khansajutt"},
+    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/khansa-kanwal-039b40177"},
+    {"label": "GitHub", "url": "https://github.com/khansakanwal"}
+  ],
   "theme": {
     "primary": "#e3a93e",
     "accent": "#e3a93e",
@@ -289,5 +294,6 @@
     "Can you give me 30% off?",
     "I would like a discovery call about a customer support agent for my online shop."
   ],
-  "freeModelRouter": "https://openbrief-desk.vercel.app/api/v1"
+  "freeModelRouter": "https://openbrief-desk.vercel.app/api/v1",
+  "sameOwnerSites": ["https://www.zelvoraq.com"]
 }
