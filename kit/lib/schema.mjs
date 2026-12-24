@@ -30,6 +30,7 @@ export const PROFILE_FIELDS = {
   scaleKeywords: "Optional. Words that suggest a need larger than your top tier.",
   notListedKeywords: "Optional. Words for work you do not do (such as \"logo*\"), so the agent spots it.",
   sampleQueries: "Optional. Up to 5 example questions visitors might ask.",
+  sameOwnerSites: "Optional. Up to 5 other web origins you own, such as your main website (https://www.example.com). Each should list this site back in its own /.well-known/open-brief-identity.json, so assistants can confirm the link.",
   freeModelRouter: "Optional. The https address (ending in /v1) of an OpenAI-compatible model router that pays for your visitors' chats, so they need no AI key of their own. Use only a router you run or may use.",
 };
 
@@ -619,6 +620,18 @@ export function validateProfile(profile) {
       });
     }
   }
+  if (profile.sameOwnerSites !== undefined && check.list(profile.sameOwnerSites, "sameOwnerSites", "sameOwnerSites", 1, 5)) {
+    profile.sameOwnerSites.forEach((origin, index) => {
+      const path = `sameOwnerSites.${index}`;
+      if (!check.url(origin, path, `sameOwnerSites entry ${index + 1}`)) {
+        return;
+      }
+      const exact = new URL(origin).origin;
+      if (exact !== origin) {
+        check.add(path, `sameOwnerSites entry ${index + 1} must be an exact origin with no path or trailing slash, such as ${quote(exact)}.`);
+      }
+    });
+  }
   if (profile.freeModelRouter !== undefined && check.url(profile.freeModelRouter, "freeModelRouter", "freeModelRouter")) {
     const router = profile.freeModelRouter.trim().replace(/\/$/, "");
     if (router === BYOK_ROUTER) {
@@ -708,6 +721,9 @@ export function normalizeProfile(profile) {
   };
   if (profile.scopeNote !== undefined) {
     normalized.scopeNote = trim(profile.scopeNote);
+  }
+  if (profile.sameOwnerSites !== undefined) {
+    normalized.sameOwnerSites = [...profile.sameOwnerSites];
   }
   if (profile.freeModelRouter !== undefined) {
     normalized.freeModelRouter = profile.freeModelRouter.trim().replace(/\/$/, "");
