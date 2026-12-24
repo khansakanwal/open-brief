@@ -9,8 +9,8 @@
 // (vendor-agentic-web/skills/agentify-website/references/bundle_and_hosting.md,
 // "Paying for visitors' model calls"):
 //   - The hard spending cap is the credit limit set on the OpenRouter key itself.
-//   - Only Brief Desk's own pages may call it (Origin check), and only for the model named
-//     in the network files.
+//   - Only Brief Desk and the freelancer sites that name it may call it (Origin check), and
+//     only for the model named in the network files.
 //   - Each request is limited in size and in reply length (max_tokens).
 //   - Each visitor (IP address) gets a small number of calls per window, and each server
 //     instance a daily total. These counters live in memory, so they are best effort; the
@@ -24,8 +24,12 @@ const UPSTREAM_MODEL = process.env.OPENROUTER_MODEL || "qwen/qwen4-35b-a3b";
 // with UPSTREAM_MODEL; any other name is refused.
 const ALLOWED_MODELS = new Set(["alibaba/qwen3.8-flash", UPSTREAM_MODEL]);
 
+// Brief Desk and the three freelancer sites whose agent-manifest.json names this router.
 const ALLOWED_ORIGINS = new Set([
   "https://openbrief-desk.vercel.app",
+  "https://agent.zelvoraq.com",
+  "https://northpine-studio-demo.vercel.app",
+  "https://kalam-copy-demo.vercel.app",
   ...(process.env.EXTRA_ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean),
 ]);
 
@@ -84,7 +88,7 @@ function takeAllowance(ip, now) {
     dayCalls = 0;
   }
   if (dayCalls >= LIMITS.perInstanceDailyCalls) {
-    return `Today's free allowance on Brief Desk is used up. ${ADD_KEY}`;
+    return `Today's free allowance on Open Brief is used up. ${ADD_KEY}`;
   }
   const recent = (perIp.get(ip) || []).filter((t) => now - t < LIMITS.perIpWindowMs);
   if (recent.length >= LIMITS.perIpCalls) {
@@ -100,16 +104,16 @@ function takeAllowance(ip, now) {
 
 export async function OPTIONS(request) {
   const origin = request.headers.get("origin") || "";
-  if (!ALLOWED_ORIGINS.has(origin)) return text(403, "This model router serves Brief Desk only.", origin);
+  if (!ALLOWED_ORIGINS.has(origin)) return text(403, "This model router serves Open Brief sites only.", origin);
   return new Response(null, { status: 204, headers: corsHeaders(origin) });
 }
 
 export async function POST(request) {
   const origin = request.headers.get("origin") || "";
-  if (!ALLOWED_ORIGINS.has(origin)) return text(403, "This model router serves Brief Desk only.", origin);
+  if (!ALLOWED_ORIGINS.has(origin)) return text(403, "This model router serves Open Brief sites only.", origin);
 
   const key = process.env.OPENROUTER_API_KEY;
-  if (!key) return text(503, `Brief Desk's free model is not switched on right now. ${ADD_KEY}`, origin);
+  if (!key) return text(503, `The free model is not switched on right now. ${ADD_KEY}`, origin);
 
   const raw = await request.text();
   if (new TextEncoder().encode(raw).length > LIMITS.maxBodyBytes) {
@@ -131,7 +135,7 @@ export async function POST(request) {
     return text(400, "Too many tools in one request.", origin);
   }
   if (!ALLOWED_MODELS.has(String(body.model || ""))) {
-    return text(400, `The free model on Brief Desk serves only the model this site names. To use another model, add your own AI key in \u2699 AI model settings.`, origin);
+    return text(400, `The free model serves only the model this site names. To use another model, add your own AI key in \u2699 AI model settings.`, origin);
   }
 
   const refusal = takeAllowance(clientIp(request), Date.now());
@@ -169,7 +173,7 @@ export async function POST(request) {
   if (!upstream.ok) {
     // Never pass the provider's error text on: it can name the account or the key's limits.
     if (upstream.status === 402) {
-      return text(429, `Brief Desk's free model allowance is used up. ${ADD_KEY}`, origin);
+      return text(429, `The free model allowance is used up. ${ADD_KEY}`, origin);
     }
     if (upstream.status === 429) {
       return text(429, `The free model is busy. Please try again in a minute. ${ADD_KEY}`, origin);
