@@ -893,7 +893,7 @@ export class App {
       if (identity) {
         item.append(identity);
       } else {
-        const check = App.element("button", "Check who runs this site", "button-ghost identity-check");
+        const check = App.element("button", "Check who runs this site", "button button-ghost identity-check");
         check.type = "button";
         check.addEventListener("click", () => this.checkIdentity(entry.networkUrl));
         item.append(check);
