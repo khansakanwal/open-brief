@@ -169,9 +169,9 @@ export class App {
       "best price"
     ],
     "theme": {
-      "primary": "#2f5d50",
-      "accent": "#2f5d50",
-      "background": "#f7f5f0",
+      "primary": "#1f4d3a",
+      "accent": "#b5532f",
+      "background": "#faf6ef",
       "mode": "light"
     },
     "allowedWriteCallers": [
