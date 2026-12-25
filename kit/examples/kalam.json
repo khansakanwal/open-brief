@@ -38,7 +38,7 @@
   ],
   "notListedKeywords": ["software", "app", "apps", "build*", "develop*", "chatbot*", "bot", "ai agent*", "agent", "assistant", "automat*", "whatsapp", "booking*", "logo*", "branding", "graphic design*", "translat*"],
   "links": [],
-  "theme": {"primary": "#7a2e1f", "accent": "#9a3b24", "background": "#fffaf5", "mode": "light"},
+  "theme": {"primary": "#1f4d3a", "accent": "#b5532f", "background": "#faf6ef", "mode": "light"},
   "demo": true,
   "allowedWriteCallers": ["https://openbrief-desk.vercel.app"],
   "freeModelRouter": "https://openbrief-desk.vercel.app/api/v1"

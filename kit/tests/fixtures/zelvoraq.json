@@ -257,10 +257,10 @@
     {"label": "GitHub", "url": "https://github.com/khansakanwal"}
   ],
   "theme": {
-    "primary": "#e3a93e",
-    "accent": "#e3a93e",
-    "background": "#0b0e17",
-    "mode": "dark"
+    "primary": "#1f4d3a",
+    "accent": "#b5532f",
+    "background": "#faf6ef",
+    "mode": "light"
   },
   "demo": false,
   "allowedWriteCallers": [
