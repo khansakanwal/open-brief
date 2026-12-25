@@ -2,16 +2,16 @@
    The colours below come from the profile's theme. The kit checked their contrast:
    text on the background at 7:1 or more, the accent and muted text at 4.5:1 or more. */
 :root {
-  --bg: #fffaf5;
-  --surface: #f2eee9;
-  --raised: #eae6e2;
+  --bg: #faf6ef;
+  --surface: #f9f5ee;
+  --raised: #f8f4ed;
   --text: #14181f;
-  --muted: #5b5c5f;
-  --line: #cbc8c6;
-  --accent: #9a3b24;
-  --primary: #7a2e1f;
+  --muted: #595b5d;
+  --line: #c7c5c1;
+  --accent: #b5532f;
+  --primary: #1f4d3a;
   --on-primary: #ffffff;
-  --card-primary: #7a2e1f;
+  --card-primary: #1f4d3a;
   --demo-bg: #fff3cd;
   --demo-fg: #5c3b00;
   --radius: 14px;

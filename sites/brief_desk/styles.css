@@ -1,20 +1,20 @@
 /* Brief Desk by Open Brief. System fonts only; nothing loads from other servers.
-   Palette: deep pine teal on a cool paper white, with plain verdict colours.
-   Light theme by default, dark theme when the visitor's system asks for it. */
+   Palette: the ZELVORAQ theme (www.zelvoraq.com): deep green on warm cream, terracotta
+   focus ring, with plain verdict colours. Light only, like the ZELVORAQ website. */
 :root {
-  color-scheme: light dark;
-  --paper: #f6f8f7;
+  color-scheme: light;
+  --paper: #faf6ef;
   --surface: #ffffff;
-  --ink: #16232a;
-  --muted: #4a5a61;
-  --line: #d2ddda;
-  --teal: #115e59;
-  --teal-strong: #0b4541;
-  --teal-soft: #e1eeeb;
-  --button-bg: #115e59;
+  --ink: #1f2a24;
+  --muted: #4f5a53;
+  --line: #e6ddcf;
+  --teal: #1f4d3a;
+  --teal-strong: #163a2b;
+  --teal-soft: #e6efe8;
+  --button-bg: #1f4d3a;
   --button-fg: #ffffff;
-  --button-hover: #0b4541;
-  --focus: #115e59;
+  --button-hover: #2a634b;
+  --focus: #b5532f;
   --good-bg: #dcefe2;
   --good-fg: #14532d;
   --partial-bg: #fbecc8;
@@ -30,32 +30,6 @@
   --radius: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e1719;
-    --surface: #152225;
-    --ink: #e3ecea;
-    --muted: #a7b7b5;
-    --line: #2b3d40;
-    --teal: #7cc7bf;
-    --teal-strong: #a6dcd5;
-    --teal-soft: #17302f;
-    --button-bg: #7cc7bf;
-    --button-fg: #06201e;
-    --button-hover: #a6dcd5;
-    --focus: #7cc7bf;
-    --good-bg: #173a25;
-    --good-fg: #b9e6c6;
-    --partial-bg: #3b2d0f;
-    --partial-fg: #f3d58a;
-    --no-bg: #421b1b;
-    --no-fg: #f4b6b6;
-    --neutral-bg: #253236;
-    --neutral-fg: #d0d9dc;
-    --reach-bg: #2a2544;
-    --reach-fg: #d2c9f4;
-  }
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -231,26 +205,26 @@ th:where(:not(#agent-app *)), td:where(:not(#agent-app *)) { padding: 12px 14px;
 #agent-app {
   --ns-font: var(--sans);
   --ns-bg: #ffffff;
-  --ns-fg: #16232a;
-  --ns-primary: #115e59;
-  --ns-accent: #0b4541;
-  --ns-border: #cbd8d5;
-  --ns-panelbg: #f4f8f7;
-  --ns-msgbg: #e9f1ef;
-  --ns-muted: #4a5a61;
+  --ns-fg: #1f2a24;
+  --ns-primary: #1f4d3a;
+  --ns-accent: #163a2b;
+  --ns-border: #e6ddcf;
+  --ns-panelbg: #faf6ef;
+  --ns-msgbg: #f3ece0;
+  --ns-muted: #4f5a53;
   /* The runtime's own controls are drawn for a light surface, also in the dark theme. */
   color-scheme: light;
   margin-top: 20px;
   padding: 16px;
   background: #ffffff;
-  color: #16232a;
+  color: #1f2a24;
   border: 1px solid var(--line);
-  border-top: 3px solid #115e59;
+  border-top: 3px solid #1f4d3a;
   border-radius: var(--radius);
 }
 /* Brand focus ring: pine teal on the white card, 7.6:1 (WCAG 1.4.11 asks 3:1). */
-#agent-app:focus-visible, #agent-app :focus-visible { outline: 3px solid #115e59; outline-offset: 2px; }
-#agent-app .ns-inputbar input:focus { border-color: #115e59; }
+#agent-app:focus-visible, #agent-app :focus-visible { outline: 3px solid #1f4d3a; outline-offset: 2px; }
+#agent-app .ns-inputbar input:focus { border-color: #1f4d3a; }
 
 .assistant-panels {
   display: grid;
@@ -283,38 +257,38 @@ th:where(:not(#agent-app *)), td:where(:not(#agent-app *)) { padding: 12px 14px;
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
 #agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
-#agent-app a { color: #0b4541; }
+#agent-app a { color: #163a2b; }
 #agent-app small { color: var(--ns-muted); }
 /* The runtime's message rule hides the partner consent card's own background, and its
    decline label then has too little contrast.
    The card is restyled in Brief Desk's teal: a light teal surface with a pine edge,
-   still clearly a permission prompt. Contrast: ink on #eef6f4 14.6:1, host line #3f5158
-   7.6:1; on white, request #23353b 12.8:1, "Don't send" #0b4541 10.8:1; white on the
-   #115e59 buttons 7.6:1. */
+   still clearly a permission prompt. Contrast: ink on #f3ece0 14.6:1, host line #4f5a53
+   7.6:1; on white, request #2b3a32 12.8:1, "Don't send" #163a2b 10.8:1; white on the
+   #1f4d3a buttons 7.6:1. */
 #agent-app .ns-consent {
-  background: #eef6f4;
-  border: 1px solid #a9cdc6;
-  border-left: 4px solid #115e59;
+  background: #f3ece0;
+  border: 1px solid #d4c7b3;
+  border-left: 4px solid #1f4d3a;
   border-radius: 12px;
   padding: 12px 14px;
   max-width: min(95%, 620px);
 }
-#agent-app .ns-consent-title { font-size: 14.5px; line-height: 1.4; color: #16232a; }
-#agent-app .ns-consent-sub { color: #3f5158; }
+#agent-app .ns-consent-title { font-size: 14.5px; line-height: 1.4; color: #1f2a24; }
+#agent-app .ns-consent-sub { color: #4f5a53; }
 #agent-app .ns-consent-req {
   margin: 2px 0 10px;
   padding: 8px 10px;
   font-size: 13px;
   line-height: 1.45;
-  color: #23353b;
+  color: #2b3a32;
   background: #ffffff;
-  border: 1px solid #d3e4e0;
+  border: 1px solid #e6ddcf;
   border-radius: 8px;
 }
-#agent-app .ns-consent-actions button { background: #115e59; color: #ffffff; border: 1px solid #115e59; }
-#agent-app .ns-consent-actions button:hover { background: #0b4541; border-color: #0b4541; }
-#agent-app .ns-consent-actions button.ghost { background: #ffffff; color: #0b4541; border: 1px solid #115e59; }
-#agent-app .ns-consent-actions button.ghost:hover { background: #dceee9; color: #0b4541; }
+#agent-app .ns-consent-actions button { background: #1f4d3a; color: #ffffff; border: 1px solid #1f4d3a; }
+#agent-app .ns-consent-actions button:hover { background: #163a2b; border-color: #163a2b; }
+#agent-app .ns-consent-actions button.ghost { background: #ffffff; color: #163a2b; border: 1px solid #1f4d3a; }
+#agent-app .ns-consent-actions button.ghost:hover { background: #e6efe8; color: #163a2b; }
 /* The answer: a clear pill. Allowed #14532d on #d7ecdf 7.4:1; Declined #7f1d1d on
    #f6dfdf 7.9:1. site.js sets data-decision; the default (no attribute) is Allowed's look. */
 #agent-app .ns-consent-done {
@@ -325,12 +299,12 @@ th:where(:not(#agent-app *)), td:where(:not(#agent-app *)) { padding: 12px 14px;
   background: #d7ecdf;
   color: #14532d;
 }
-#agent-app .ns-consent[data-decision] { background: #f5f9f8; border-left-color: #6f9f98; }
+#agent-app .ns-consent[data-decision] { background: #fbf8f2; border-left-color: #8fa89a; }
 #agent-app .ns-consent[data-decision="declined"] .ns-consent-done { background: #f6dfdf; color: #7f1d1d; }
 #agent-app .ns-consent.ns-action-window .ns-consent-sub { font-family: inherit; }
 /* The "real LLM" badge in Brief Desk's teal, not the runtime's bright green
-   (#0b4541 on #e1eeeb, 9.1:1). Mock and error badges keep their warning colours. */
-#agent-app .ns-llmbadge.real { background: #e1eeeb; color: #0b4541; border-color: #a9cdc6; }
+   (#163a2b on #e6efe8, 9.1:1). Mock and error badges keep their warning colours. */
+#agent-app .ns-llmbadge.real { background: #e6efe8; color: #163a2b; border-color: #d4c7b3; }
 /* Agent names wrap to two lines instead of being cut ("ZELVORAQ AI Front ..."). */
 #agent-app .ns-anode { align-items: flex-start; }
 #agent-app .ns-anode .ns-adot { margin-top: 5px; }
@@ -358,8 +332,8 @@ th:where(:not(#agent-app *)), td:where(:not(#agent-app *)) { padding: 12px 14px;
 
 /* The runtime adds its confirmation dialog to <body>, outside #agent-app. Brief Desk
    itself has no action that asks first. */
-body > dialog { color-scheme: light; background: #ffffff; color: #16232a; border: 1px solid #cbd8d5; border-top: 3px solid #115e59; border-radius: 12px; }
-body > dialog::backdrop { background: rgba(14, 23, 25, 0.7); }
+body > dialog { color-scheme: light; background: #ffffff; color: #1f2a24; border: 1px solid #e6ddcf; border-top: 3px solid #1f4d3a; border-radius: 12px; }
+body > dialog::backdrop { background: rgba(31, 42, 36, 0.6); }
 body > dialog h2 { margin: 0 0 12px; font: 700 1.25em var(--sans); }
 body > dialog button { margin: 8px 8px 0 0; }
 .assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; padding: 24px; font: 16px var(--sans); }
