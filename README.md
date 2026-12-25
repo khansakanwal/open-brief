@@ -57,6 +57,10 @@ it is stored only in your browser, for that site.
    the listed tiers and prices. Nodes never invent prices or offer discounts.
 4. Brief Desk compares the answers. If the client wants, it asks the chosen node to open a
    discovery-call request, which the client confirms in that site's own window.
+5. **Who answered?** Brief Desk's own page code (not the model) reads each site's
+   `/.well-known/open-brief-identity.json` from that site's own domain. A site the owner
+   also controls confirms the link back ("Confirmed by www.zelvoraq.com"); profiles such as
+   Fiverr or LinkedIn are only listed, and the page says it did not check them.
 
 ## Hosting
 
