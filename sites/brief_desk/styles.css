@@ -155,7 +155,7 @@ small:where(:not(#agent-app *)) { display: block; margin-top: 6px; color: var(--
 .identity-short { margin-top: 4px; padding-top: 0; border-top: 0; font: 400 0.8rem/1.4 var(--sans); }
 .identity-confirmed { color: var(--good-fg, #1f6b3a); font-weight: 600; }
 .identity-note { color: var(--muted); }
-.identity-check { margin-top: 8px; }
+.identity-check { display: block; margin: 4px 0 12px; padding: 6px 14px; font-size: 0.85rem; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--neutral-bg); color: var(--neutral-fg); font: 700 0.72rem/1.5 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; vertical-align: middle; }
 
 /* Comparison */
