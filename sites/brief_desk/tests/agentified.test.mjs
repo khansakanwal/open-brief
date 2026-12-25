@@ -60,6 +60,8 @@ const ZELVORAQ_REPLY = "Good fit. A listed service covers this: AI Agent Develop
 // Page scripts touch the DOM when they load, so give them a stand-in first.
 globalThis.document = StubDocument.fromHtml(await readFile(new URL("../index.html", import.meta.url), "utf8"), `${BASE}/`);
 const { App } = await import("../script.js");
+// Only the identity test reads other sites' identity files, with a stand-in fetch.
+App.checkIdentityOnAnswer = false;
 const { registerActions } = await import("../site-actions.js");
 // site.js boots the runtime only in a browser. Here it gives its guard and its hooks.
 const { AssistantMount } = await import("../site.js");
@@ -739,6 +741,72 @@ class BriefDeskTest {
   }
 
   /**
+   * The page checks a site's identity file, two-way links and https links, from public files.
+   */
+  static async testIdentity() {
+    const files = {
+      "https://agent.zelvoraq.com/.well-known/open-brief-identity.json": {
+        version: 1, name: "ZELVORAQ", demo: false,
+        links: [
+          {label: "Fiverr", url: "https://www.fiverr.com/khansajutt"},
+          {label: "Bad", url: "javascript:alert(1)"},
+          {label: "Plain", url: "http://example.com"},
+        ],
+        sameOwnerSites: ["https://www.zelvoraq.com", "https://unconfirmed.example", "http://insecure.example", "https://x.example/path"],
+      },
+      "https://www.zelvoraq.com/.well-known/open-brief-identity.json": {version: 1, name: "ZELVORAQ", links: [], sameOwnerSites: ["https://agent.zelvoraq.com"]},
+      "https://unconfirmed.example/.well-known/open-brief-identity.json": {version: 1, name: "Other", links: [], sameOwnerSites: []},
+    };
+    const asked = [];
+    const page = App.page;
+    const saved = page.fetchJson;
+    page.identities.clear();
+    page.fetchJson = async (url) => {
+      asked.push(url);
+      if (!(url in files)) {
+        throw new Error("not found");
+      }
+      return structuredClone(files[url]);
+    };
+    try {
+      const result = await page.checkIdentity(ZELVORAQ);
+      assert.equal(result.state, "ok");
+      assert.equal(result.host, "agent.zelvoraq.com");
+      assert.deepEqual(result.links, [{label: "Fiverr", url: "https://www.fiverr.com/khansajutt"}]);
+      assert.deepEqual(result.sites, [
+        {origin: "https://www.zelvoraq.com", host: "www.zelvoraq.com", confirmed: true},
+        {origin: "https://unconfirmed.example", host: "unconfirmed.example", confirmed: false},
+      ]);
+      // Only public identity files were read; none carries the brief.
+      assert.deepEqual(asked, Object.keys(files));
+      for (const url of asked) {
+        BriefDeskTest.assertNoBudget(url, "an identity request");
+      }
+      // A second check reads nothing again.
+      await page.checkIdentity(ZELVORAQ);
+      assert.equal(asked.length, 3);
+      const card = document.getElementById("directory-list").children[0];
+      const shown = BriefDeskTest.text(card);
+      assert.ok(shown.includes("agent.zelvoraq.com"));
+      assert.ok(shown.includes("Confirmed by www.zelvoraq.com"));
+      assert.ok(shown.includes("unconfirmed.example, which does not confirm it"));
+      assert.ok(shown.includes("Brief Desk did not check these other sites."));
+      assert.equal(card.children.at(-1).href, "https://agent.zelvoraq.com/", "The page link stays last.");
+      // A site with no identity file says so.
+      const none = await page.checkIdentity(DEMO_ENTRIES[0].networkUrl);
+      assert.deepEqual(none, {state: "none", host: "northpine-studio-demo.vercel.app"});
+      assert.ok(BriefDeskTest.text(document.getElementById("directory-list").children[1]).includes("publishes no identity file"));
+      // Files that are not identity files are refused.
+      assert.equal(App.readIdentity({version: 2, name: "x"}), null);
+      assert.equal(App.readIdentity("text"), null);
+    } finally {
+      page.fetchJson = saved;
+      page.identities.clear();
+      page.renderDirectory();
+    }
+  }
+
+  /**
    * record_freelancer_answer refuses a URL that is not in the directory and a verdict
    * outside the list, both in the schema and in the page's own rule, and refuses values
    * that are not in the freelancer's own answer. A refusal changes nothing.
@@ -1187,6 +1255,7 @@ test("get_brief gives the brief without the budget and changes nothing", BriefDe
 test("a number equal to the budget in the brief text is hidden", BriefDeskTest.testBudgetFigureInTextIsHidden);
 test("check_budget says only within, above or no budget, for recorded prices", BriefDeskTest.testCheckBudget);
 test("record_freelancer_answer fills a row from the freelancer's answer", BriefDeskTest.testRecordAnswer);
+test("the page checks who a freelancer site is from public files only", BriefDeskTest.testIdentity);
 test("record_freelancer_answer refuses other URLs, bad verdicts and words not in the answer", BriefDeskTest.testRecordRefusals);
 test("each text field at its limit is accepted", BriefDeskTest.testTextLimits);
 test("clear_comparison empties the comparison and keeps the brief", BriefDeskTest.testClearComparison);

@@ -15,7 +15,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FakeLlm } from "./fake_llm.mjs";
-import { ORIGINS, ProductionRoutes } from "./production_routes.mjs";
+import { ORIGINS, ProductionRoutes, ZELVORAQ_MAIN_IDENTITY } from "./production_routes.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -63,6 +63,7 @@ const routes = new ProductionRoutes(ROOT, [
   {origin: ORIGINS.northpine, port: 8082, folder: "sites/demo_northpine"},
   {origin: ORIGINS.kalam, port: 8083, folder: "sites/demo_kalam"},
   {origin: ORIGINS.brief_desk, port: 8081, folder: "sites/brief_desk"},
+  ZELVORAQ_MAIN_IDENTITY,
 ]);
 await routes.load();
 

@@ -33,7 +33,7 @@ Upload this whole folder, including the hidden `.well-known` folder and the
 ### The CORS header other sites need
 
 Other agent sites read your public files from their own pages, so serve these with
-`Access-Control-Allow-Origin: *`: `agent-manifest.json`, `northpine.network.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`. Do not add that header to anything
+`Access-Control-Allow-Origin: *`: `agent-manifest.json`, `northpine.network.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json`, `.well-known/open-brief-identity.json`. Do not add that header to anything
 else. Serve `runtime/sandbox-worker.js` with
 `Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'`.
 Do not block framing for `bridge/`: callers load `bridge/action-bridge.html` in a

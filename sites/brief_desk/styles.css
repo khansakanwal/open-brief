@@ -176,6 +176,12 @@ small:where(:not(#agent-app *)) { display: block; margin-top: 6px; color: var(--
 .freelancer h3 { margin: 0 0 6px; font: 700 1.25rem/1.3 var(--serif); }
 .freelancer p { margin: 0 0 10px; }
 .freelancer .network { color: var(--muted); font-size: 0.9rem; }
+.identity { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.identity p { margin: 0 0 4px; }
+.identity-short { margin-top: 4px; padding-top: 0; border-top: 0; font: 400 0.8rem/1.4 var(--sans); }
+.identity-confirmed { color: var(--good-fg, #1f6b3a); font-weight: 600; }
+.identity-note { color: var(--muted); }
+.identity-check { margin-top: 8px; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--neutral-bg); color: var(--neutral-fg); font: 700 0.72rem/1.5 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; vertical-align: middle; }
 
 /* Comparison */

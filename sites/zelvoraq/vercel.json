@@ -55,6 +55,15 @@
       ]
     },
     {
+      "source": "/.well-known/open-brief-identity.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
       "source": "/runtime/sandbox-worker.js",
       "headers": [
         {

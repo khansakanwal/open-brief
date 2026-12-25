@@ -99,6 +99,8 @@ test("bad profiles get one clear message on the right field", () => {
     [(p) => { p.services[0].keywords = ["Logo Design!"]; }, "services.0.keywords.0", /lowercase word/],
     [(p) => { p.sampleQueries = ["Is $500 enough?"]; }, "sampleQueries.0", /must not contain prices/],
     [(p) => { p.scaleKeywords = ["multi-site"]; }, "scaleKeywords", /needs a scopeNote/],
+    [(p) => { p.sameOwnerSites = ["https://www.example.com/about"]; }, "sameOwnerSites.0", /exact origin .* "https:\/\/www\.example\.com"/],
+    [(p) => { p.sameOwnerSites = ["http://www.example.com"]; }, "sameOwnerSites.0", /https:\/\//],
     [(p) => { p.freeModelRouter = "http://router.example/v1"; }, "freeModelRouter", /https:\/\//],
     [(p) => { p.freeModelRouter = "https://api.otari.ai/api/v1"; }, "freeModelRouter", /pays for visitors' chats/],
   ];
@@ -269,6 +271,11 @@ test("the kit rebuilds ZELVORAQ with the same facts, actions, shares and rules",
     assert.deepEqual(manifests[0][key], manifests[1][key], key);
   }
   assert.equal(manifests[0].networks[0].front_man, manifests[1].networks[0].front_man);
+  // The identity file (links and same-owner sites) is the one the kit makes.
+  const identities = await Promise.all([made.out, path.join(ROOT, "sites/zelvoraq")].map((dir) => readFile(path.join(dir, ".well-known/open-brief-identity.json"), "utf8")));
+  assert.equal(identities[1], identities[0]);
+  const vercel = await readJson(path.join(ROOT, "sites/zelvoraq/vercel.json"));
+  assert.ok(vercel.headers.some((h) => h.source === "/.well-known/open-brief-identity.json" && h.headers.some((x) => x.key === "Access-Control-Allow-Origin" && x.value === "*")), "The ZELVORAQ node serves its identity file to other sites.");
   // The front agent keeps every rule of the hand-made node, with the platform rule made generic.
   const configs = await Promise.all([made.out, path.join(ROOT, "sites/zelvoraq")].map((dir) => readJson(path.join(dir, "zelvoraq.network.json"))));
   const replacements = configs.map((c) => c.commondefs.replacement_strings);
