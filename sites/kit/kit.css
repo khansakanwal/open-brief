@@ -1,21 +1,21 @@
 /* Front Door Kit by Open Brief, in Brief Desk's visual identity. System fonts only;
    nothing loads from other servers.
-   Palette: deep pine teal on a cool paper white, with plain verdict colours.
-   Light theme by default, dark theme when the visitor's system asks for it. */
+   Palette: the ZELVORAQ theme (www.zelvoraq.com): deep green on warm cream, terracotta
+   focus ring, with plain verdict colours. Light only, like the ZELVORAQ website. */
 :root {
-  color-scheme: light dark;
-  --paper: #f6f8f7;
+  color-scheme: light;
+  --paper: #faf6ef;
   --surface: #ffffff;
-  --ink: #16232a;
-  --muted: #4a5a61;
-  --line: #d2ddda;
-  --teal: #115e59;
-  --teal-strong: #0b4541;
-  --teal-soft: #e1eeeb;
-  --button-bg: #115e59;
+  --ink: #1f2a24;
+  --muted: #4f5a53;
+  --line: #e6ddcf;
+  --teal: #1f4d3a;
+  --teal-strong: #163a2b;
+  --teal-soft: #e6efe8;
+  --button-bg: #1f4d3a;
   --button-fg: #ffffff;
-  --button-hover: #0b4541;
-  --focus: #b45309;
+  --button-hover: #2a634b;
+  --focus: #b5532f;
   --good-bg: #dcefe2;
   --good-fg: #14532d;
   --partial-bg: #fbecc8;
@@ -31,32 +31,6 @@
   --radius: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e1719;
-    --surface: #152225;
-    --ink: #e3ecea;
-    --muted: #a7b7b5;
-    --line: #2b3d40;
-    --teal: #7cc7bf;
-    --teal-strong: #a6dcd5;
-    --teal-soft: #17302f;
-    --button-bg: #7cc7bf;
-    --button-fg: #06201e;
-    --button-hover: #a6dcd5;
-    --focus: #f0b35a;
-    --good-bg: #173a25;
-    --good-fg: #b9e6c6;
-    --partial-bg: #3b2d0f;
-    --partial-fg: #f3d58a;
-    --no-bg: #421b1b;
-    --no-fg: #f4b6b6;
-    --neutral-bg: #253236;
-    --neutral-fg: #d0d9dc;
-    --reach-bg: #2a2544;
-    --reach-fg: #d2c9f4;
-  }
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 
