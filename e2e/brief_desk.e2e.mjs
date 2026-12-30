@@ -319,7 +319,8 @@ class BriefDeskE2E {
       await phone.waitForFunction(() => document.querySelector("#ns-send")?.textContent === "Send", null, {timeout: 30000});
       const declined = await BriefDeskE2E.rows(phone);
       report.push(`Northpine-declined rows: ${JSON.stringify(declined.map((r) => r.slice(0, 2)))}`);
-      assert.deepEqual(declined.map((r) => r.slice(0, 2)), [["ZELVORAQ", "Good fit"], ["Northpine Studio Demo", "Not asked"], ["Kalam Copy Demo", "Not a fit"]]);
+      // Rows are shown best fit first, so the declined site comes after the answered ones.
+      assert.deepEqual(declined.map((r) => r.slice(0, 2)), [["ZELVORAQ", "Good fit"], ["Kalam Copy Demo", "Not a fit"], ["Northpine Studio Demo", "Not asked"]]);
       const northpineDuring = (await count("northpine")) - before.northpine;
       report.push(`Northpine requests during its Don't send run: ${northpineDuring}; ZELVORAQ: ${(await count("zelvoraq")) - before.zelvoraq}; Kalam: ${(await count("kalam")) - before.kalam}`);
       assert.equal(northpineDuring, 0, "Northpine got requests after Don't send.");

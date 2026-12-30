@@ -363,3 +363,5 @@ body > dialog.assistant-review .assistant-decline { background: transparent; col
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+.oaw-badge { display: flex; align-items: center; gap: 12px; margin-top: 16px !important; }
+.oaw-badge img { display: block; width: 88px; height: 88px; }
