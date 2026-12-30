@@ -912,7 +912,10 @@ export class App {
    */
   renderComparison() {
     const rows = [];
-    for (const row of this.rows) {
+    // Best fit first: Good fit, then Partial fit, Not a fit, Not asked, Couldn't reach.
+    // The sort is stable, so rows with the same verdict keep the order they were asked in.
+    const rank = (row) => App.VERDICTS.indexOf(row.verdict);
+    for (const row of [...this.rows].sort((a, b) => rank(a) - rank(b))) {
       const line = App.element("tr");
       const name = App.element("th");
       name.setAttribute("scope", "row");
