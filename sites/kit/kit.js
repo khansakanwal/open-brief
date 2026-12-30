@@ -2,7 +2,7 @@
 // rules, previews the page and downloads the whole generated site as a .zip. Everything
 // runs in this browser. lib/ holds the same generator the command-line kit uses (copied
 // by kit/sync-kit-page.mjs), and the templates and runtime are fetched from this site.
-import { generateSite } from "./lib/generate.mjs";
+import { generateSite, TEST_HELPERS, VERBATIM_TEMPLATES } from "./lib/generate.mjs";
 import { networkNameFrom, validateProfile } from "./lib/schema.mjs";
 import { makeZip } from "./lib/zip.mjs";
 
@@ -53,12 +53,15 @@ class KitPage {
    */
   async text(path) {
     if (!this.cache.has(path)) {
-      this.cache.set(path, fetch(new URL(path, document.baseURI)).then((response) => {
+      const request = fetch(new URL(path, document.baseURI)).then((response) => {
         if (!response.ok) {
           throw new Error(`Could not load ${path} (${response.status}).`);
         }
         return response.text();
-      }));
+      });
+      // A failed fetch is not kept, so the next build tries again.
+      request.catch(() => this.cache.delete(path));
+      this.cache.set(path, request);
     }
     return this.cache.get(path);
   }
@@ -70,6 +73,7 @@ class KitPage {
    */
   async sources() {
     const list = JSON.parse(await this.text("kit-files.json"));
+    await this.warmUp(list);
     const { parseHocon } = await import("./runtime/hocon.js");
     return {
       runtimeFiles: list.runtime,
@@ -79,6 +83,26 @@ class KitPage {
       bridgePage: await this.text("kit-templates/skill-bridge/action-bridge.html"),
       parseHocon: parseHocon,
     };
+  }
+
+  /**
+   * Fetch every file the generator reads, all at once, into the cache. The generator
+   * then reads them one after another from memory, so a build takes about a second
+   * instead of one network round trip per file.
+   *
+   * :param list: The parsed kit-files.json.
+   * :return: A promise that settles when every fetch has finished. A failed fetch is
+   *   reported again by the build itself.
+   */
+  warmUp(list) {
+    const paths = [
+      ...VERBATIM_TEMPLATES.map((file) => `kit-templates/${file}`),
+      "kit-templates/index.html", "kit-templates/styles.css", "kit-templates/script.js", "kit-templates/README.md",
+      ...TEST_HELPERS.map((name) => `kit-templates/skill-tests/${name}`),
+      "kit-templates/skill-bridge/action-bridge.html",
+      ...list.runtime.map((file) => `runtime/${file}`),
+    ];
+    return Promise.allSettled([...new Set(paths)].map((path) => this.text(path)));
   }
 
   /**
@@ -108,6 +132,14 @@ class KitPage {
     this.form.addEventListener("click", this.onFormClick.bind(this));
     this.form.addEventListener("submit", (event) => event.preventDefault());
     this.render();
+    // Fetch the generator's files while the visitor reads the page, so "Preview my page"
+    // answers quickly. Idle time only; nothing is shown.
+    const warm = () => this.warmUp(list);
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(warm, {timeout: 4000});
+    } else {
+      setTimeout(warm, 1500);
+    }
   }
 
   /**
@@ -681,7 +713,7 @@ class KitPage {
     if (!this.validate()) {
       return null;
     }
-    this.say("Building your site…");
+    this.say("Building your site… this takes a few seconds.");
     const result = await generateSite(this.cleanProfile(), await this.sources());
     if (!result.ok) {
       this.validate();
