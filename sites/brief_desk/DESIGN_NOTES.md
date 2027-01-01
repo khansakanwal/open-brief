@@ -128,8 +128,16 @@ runtime's limit of 4 partner calls per message; a fifth entry would need a secon
 
 ## Deviations from the skill/template, and why
 
+- **One runtime backport, in `runtime/kernel.js` only (1 Jan 2027).** Partner networks
+  built with the agentic-web kit from December 2026 (such as Agent Customs) list their site
+  actions as `website_<action>` toolbox agents. The vendored runtime (26 Nov) then listed
+  each action twice and stopped with "Duplicate website tool". `AgentNetwork.classifyTool`
+  now leaves such entries out, and the runner gives the partner the actions its bridge
+  shares, once each, as it always did. Tested in `tests/agent_customs.test.mjs` and in a
+  local run of the whole chain (Brief Desk → Agent Customs → inspection of ZELVORAQ:
+  "Cleared for entry"). The other sites' runtimes are unchanged.
 - **`site.js` wraps engine methods** (`requestConsent`, `actions.execute`, `streamTurn`)
-  and listens to the trace. The runtime files are unchanged; this is the site's own glue,
+  and listens to the trace. Apart from the backport above, the runtime files are unchanged; this is the site's own glue,
   like replacing `onActionConfirm`. It is what makes the budget rule code-level.
 - **The consent card's decline button says "Don't send"** (set in `focusConsentCard`).
 - **The consent card quotes the whole request.** The runtime cuts the quoted request at
