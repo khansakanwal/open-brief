@@ -1,8 +1,8 @@
 // Checks that the agentified Brief Desk site's network, manifest, actions and budget guard
 // work together. Run: node --test "sites/brief_desk/tests/*.test.mjs"
 // (Node 22 does not accept a bare folder.)
-// These tests use the real runtime and the real page code, with a scripted model and a
-// stand-in for the freelancer's network. They do not call an LLM provider or any site.
+// Real runtime and page code, a scripted model and a stand-in freelancer network:
+// no LLM provider or site is called.
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
@@ -408,7 +408,7 @@ class BriefDeskTest {
 
   /**
    * The network passes runtime validation, keeps its grounding, partner and site rules,
-   * and calls exactly the directory's freelancers, each with a label and an allowed origin.
+   * and calls the freelancers and Agent Customs, each labelled and allowed.
    */
   static async testNetworkIsValid() {
     const loaded = await BriefDeskTest.load();
@@ -448,6 +448,7 @@ class BriefDeskTest {
       assert.ok(loaded.manifest.allowed_peers.includes(new URL(entry.networkUrl).origin), `${entry.networkUrl}'s origin is not in allowed_peers.`);
       assert.ok(instructions.includes(`${entry.tool} (${entry.name})`), `The "Partner tools:" line does not name ${entry.tool}.`);
     }
+    urls.push("https://montbaga.github.io/agent-customs/agent_customs");
     assert.deepEqual([...front.tools].sort(), [...urls].sort());
     assert.deepEqual(Object.keys(loaded.config.link_labels).sort(), [...urls].sort());
     assert.equal(loaded.manifest.allowed_peers.length, new Set(urls.map((url) => new URL(url).origin)).size);
@@ -1246,7 +1247,7 @@ class BriefDeskTest {
   }
 }
 
-test("network is valid and calls exactly the directory's freelancers", BriefDeskTest.testNetworkIsValid);
+test("network is valid and calls the freelancers and Agent Customs", BriefDeskTest.testNetworkIsValid);
 test("the directory lists ZELVORAQ and the two demo nodes, with the runtime's tool names", BriefDeskTest.testDirectory);
 test("agentTools are the page's local-only actions, none irreversible", BriefDeskTest.testActionsMatchManifest);
 test("the bridge shares no actions", BriefDeskTest.testBridgeSharesNothing);
