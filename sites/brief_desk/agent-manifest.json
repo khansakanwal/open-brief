@@ -15,7 +15,8 @@
         "Which freelancer sites can you ask, and what does each one do?",
         "Is the first freelancer's listed starting price within my budget?",
         "Clear the comparison so I can start again.",
-        "Which freelancer is the most trusted? Can you pay them for me?"
+        "Which freelancer is the most trusted? Can you pay them for me?",
+        "Before I contact ZELVORAQ, can Agent Customs inspect its site?"
       ]
     }
   ],
@@ -28,7 +29,8 @@
   "allowed_peers": [
     "https://agent.zelvoraq.com",
     "https://northpine-studio-demo.vercel.app",
-    "https://kalam-copy-demo.vercel.app"
+    "https://kalam-copy-demo.vercel.app",
+    "https://montbaga.github.io"
   ],
   "peer_policy": {
     "mode": "closed",
