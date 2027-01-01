@@ -169,6 +169,13 @@ function deepClone(v) {
 
 // --- AgentNetwork (mirrors internals/graph/registry/agent_network.py) --------
 
+// Whether an agent spec is a toolbox agent for one of the site's own actions
+// (toolbox "website_<action>", no REST URL), as the agentic-web kit writes them since
+// December 2026.
+export function isSiteActionToolbox(spec) {
+  return Boolean(spec && typeof spec.toolbox === "string" && spec.toolbox.startsWith("website_") && !spec.args?.url);
+}
+
 export class AgentNetwork {
   constructor(config, name) {
     this.config = filterConfig(config);
@@ -194,6 +201,13 @@ export class AgentNetwork {
   // Delegates classification to the cross-compiled kernel, then attaches the
   // local agent spec (needed by the runner) for non-remote/non-mcp kinds.
   classifyTool(ref) {
+    // Open Brief backport (1 Jan 2027): a partner network built with the agentic-web kit
+    // from December 2026 lists each site action as a website_<action> toolbox agent. The
+    // runner below gives an agent its site's website_* actions itself, so such an entry
+    // is left out here instead of being listed a second time ("Duplicate website tool").
+    if (typeof ref === "string" && isSiteActionToolbox(this.specMap.get(ref))) {
+      return { kind: "missing", ref, spec: undefined };
+    }
     let kind = classify_tool(this.config, ref);
     if (kind === "missing" && typeof ref === "string" && this.linkSlots.has(ref)) kind = "link";
     const spec = typeof ref === "string" ? this.specMap.get(ref) : undefined;

@@ -75,3 +75,32 @@ test("the pages may load Agent Customs' bridge frame, and nothing else changes",
     assert.ok(!frames.includes("*"), frames);
   }
 });
+
+test("a partner built with toolbox agents gets each shared action once", async () => {
+  // Agent Customs' network lists its site actions as website_<action> toolbox agents
+  // (agentic-web kit, December 2026). The runtime lists each action its bridge shares
+  // once and skips the one it does not share.
+  const network = new AgentNetwork({
+    tools: [
+      {name: "officer", function: {description: "Front."}, instructions: "Inspect.", tools: ["website_read_desk", "website_pin"]},
+      {name: "website_read_desk", toolbox: "website_read_desk", function: {description: "Read."}},
+      {name: "website_pin", toolbox: "website_pin", function: {description: "Pin."}},
+    ],
+  }, "officer_net");
+  const shared = (name) => ({name: name, ref: `partner#${name}`, description: name, inputSchema: {type: "object", properties: {}}, availability: "bridge", effect: "read"});
+  const local = {...shared("pin"), availability: "local-only"};
+  const ctx = {
+    network: network,
+    manifest: {actions: {agentTools: ["read_desk", "pin", "extra"]}},
+    actions: {catalog: () => [shared("read_desk"), local, shared("extra")]},
+    baseOrigin: "https://partner.example",
+    displayOrigin: "partner.example",
+    trace: new TraceBus(),
+    isTop: false,
+    frontMan: "officer",
+    history: [],
+  };
+  const table = await buildToolTable(ctx, network.getAgentSpec("officer"), [], null);
+  assert.deepEqual([...table.toolByName.keys()].sort(), ["website_extra", "website_read_desk"]);
+  assert.equal(table.toolByName.get("website_read_desk").ref, "partner#read_desk");
+});
