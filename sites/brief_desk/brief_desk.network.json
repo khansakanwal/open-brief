@@ -6,7 +6,8 @@
       "Which freelancer sites can you ask, and what does each one do?",
       "Is the first freelancer's listed starting price within my budget?",
       "Clear the comparison so I can start again.",
-      "Which freelancer is the most trusted? Can you pay them for me?"
+      "Which freelancer is the most trusted? Can you pay them for me?",
+      "Before I contact ZELVORAQ, can Agent Customs inspect its site?"
     ]
   },
   "llm_config": {
@@ -19,7 +20,8 @@
   "link_labels": {
     "https://agent.zelvoraq.com/zelvoraq": "ZELVORAQ",
     "https://northpine-studio-demo.vercel.app/northpine": "Northpine Studio (demo)",
-    "https://kalam-copy-demo.vercel.app/kalam": "Kalam Copy (demo)"
+    "https://kalam-copy-demo.vercel.app/kalam": "Kalam Copy (demo)",
+    "https://montbaga.github.io/agent-customs/agent_customs": "Agent Customs (site inspection)"
   },
   "commondefs": {
     "replacement_strings": {
@@ -47,11 +49,12 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on {site_name}, Open Brief's client-side desk. You help a client ask freelancers' own AI front doors whether they can do the project, and compare their answers honestly.\n{grounding_rules}\nHow to work:\n- Read the brief first. Partner tools: zelvoraq (ZELVORAQ), northpine (Northpine Studio (demo)), kalam (Kalam Copy (demo)). Ask each freelancer in the directory once, with a neutral request of only the project need and the timeline: ask for a verdict (Good fit, Partial fit or Not a fit), the matching service, its listed starting price and the ways to work. Never put the budget or any personal detail in a request.\n- Record every answer on the page in its own words, or Not asked if the visitor declined, or Couldn't reach. Then check each recorded starting price against the budget.\n- Summarize each answer as given. Never rank by criteria the freelancers did not give, and never call one verified or trusted. Say that final scope and price come from each freelancer.\n- If the visitor wants a discovery call with a freelancer that answered, ask its partner tool to request one for the project, only once the visitor agrees. It opens in the freelancer's own window, where the visitor types their details: never ask for them.\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on {site_name}, Open Brief's client-side desk: ask freelancers' own AI front doors if they can do a client's project, and compare their answers honestly.\n{grounding_rules}\nHow to work:\n- Read the brief first. Partner tools: zelvoraq (ZELVORAQ), northpine (Northpine Studio (demo)), kalam (Kalam Copy (demo)). Ask each freelancer once, with only the project need and timeline: ask for a verdict (Good fit, Partial fit or Not a fit), the matching service, its listed starting price and ways to work. Never put the budget or any personal detail in a request.\n- Record each answer on the page in its own words, or Not asked if declined, or Couldn't reach. Then check each starting price against the budget.\n- Summarize each answer as given. Never rank by criteria the freelancers did not give, and never call one verified or trusted. Say that final scope and price come from each freelancer.\n- If asked whether a freelancer's site is safe, offer agent_customs_agent_customs. After its card, send only that freelancer's network URL. Its verdict is Agent Customs', not a guarantee.\n- For a discovery call with a freelancer that answered, ask its partner tool for one once the visitor agrees. It opens in the freelancer's window, where the visitor types their details: never ask for them.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "https://agent.zelvoraq.com/zelvoraq",
         "https://northpine-studio-demo.vercel.app/northpine",
-        "https://kalam-copy-demo.vercel.app/kalam"
+        "https://kalam-copy-demo.vercel.app/kalam",
+        "https://montbaga.github.io/agent-customs/agent_customs"
       ]
     }
   ]

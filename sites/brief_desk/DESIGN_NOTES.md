@@ -24,7 +24,13 @@ was skipped. This file records what it would have shown.
   `https://northpine-studio-demo.vercel.app/northpine` (tool `northpine`, "Northpine Studio
   (demo)") and `https://kalam-copy-demo.vercel.app/kalam` (tool `kalam`, "Kalam Copy
   (demo)"); plus the four
-  `website_*` actions. `allowed_peers` lists the three origins, closed peer policy.
+  `website_*` actions. A fourth partner is not a freelancer: Agent Customs
+  (`https://montbaga.github.io/agent-customs/agent_customs`, tool
+  `agent_customs_agent_customs`, "Agent Customs (site inspection)"), another team's
+  inspection desk in the challenge. Brief Desk offers it only when the visitor asks whether
+  a freelancer's site is safe, sends it only that freelancer's network URL, and gives its
+  verdict as Agent Customs' own, not a guarantee. It is not in `directory.json`, so it is
+  never asked for a quote. `allowed_peers` lists the four origins, closed peer policy.
 - Instructions: read the brief; ask each directory freelancer once with a neutral request
   (project need + timeline, asking for verdict, matching service, listed starting price,
   ways to work; never the budget or personal details); record each answer in the
@@ -33,8 +39,8 @@ was skipped. This file records what it would have shown.
   verified or trusted, say final scope and price come from each freelancer; offer a
   discovery call through the freelancer's partner tool only once the visitor agrees (the
   visitor confirms and types details in ZELVORAQ's own window). Template grounding,
-  partner and CRUSE rules unchanged. 4,945 instruction characters with three partners (limit about 5,000; two sentences were
-  shortened to make room for the longer "Partner tools" line).
+  partner and CRUSE rules unchanged. Just under the 5,000 instruction-character budget with four partners (the site's own
+  lines were shortened to make room for the Agent Customs line).
 - Limits from the runtime: at most 4 partner calls per message and 1 per partner, so up
   to 4 directory entries can be asked in one message. Three are listed now.
 - **Origins.** Brief Desk and each freelancer site are on their own https origin
@@ -46,7 +52,8 @@ was skipped. This file records what it would have shown.
 - **Hosting headers** (`vercel.json`): the public files get
   `Access-Control-Allow-Origin: *`, the sandbox worker gets its own policy, and the pages
   get a strict Content-Security-Policy whose `frame-src` lists the three freelancer
-  origins (their bridges load in hidden frames). A new freelancer's origin goes there too.
+  origins and Agent Customs' `montbaga.github.io` (their bridges load in hidden frames).
+  A new freelancer's origin goes there too.
 - **Demo tag.** Entries with `demo: true` show a "Demo" tag in the directory and in the
   comparison's name cell (`renderComparison`). Their names end in "(demo)" in the data, so
   the consent card, the agent names and the agent's summary say so too. Next to the tag,

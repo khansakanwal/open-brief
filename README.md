@@ -31,6 +31,10 @@ Every site is static and served over HTTPS, each on its own origin:
 | Kalam Copy (demo node) | https://kalam-copy-demo.vercel.app/ | `https://kalam-copy-demo.vercel.app/kalam` |
 | Open Brief Kit | https://openbrief-kit.vercel.app/ | — |
 
+Brief Desk can also ask another team's entry, [Agent Customs](https://montbaga.github.io/agent-customs/),
+to inspect a freelancer's site before the client contacts it. It is asked only when the
+client wants that, after its own consent card, and it receives only the freelancer's network URL.
+
 To try it: open Brief Desk, write a brief (the budget is optional and stays on the page),
 press **Ask the freelancers**, and allow or decline each consent card. The assistants run
 in your browser on your own model key, which you set once under **⚙ AI model settings**;
@@ -98,7 +102,7 @@ checks below.
 
 ```shell
 (cd sites/zelvoraq && node --test "tests/*.test.mjs")        # 26 tests
-(cd sites/brief_desk && node --test "tests/*.test.mjs")      # 33 tests
+(cd sites/brief_desk && node --test "tests/*.test.mjs")      # 37 tests
 (cd sites/demo_northpine && node --test "tests/*.test.mjs")  # 27 tests
 (cd sites/demo_kalam && node --test "tests/*.test.mjs")      # 27 tests
 node --test kit/tests/*.test.mjs                             # 11 tests
