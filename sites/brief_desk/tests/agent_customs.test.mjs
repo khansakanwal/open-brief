@@ -35,7 +35,7 @@ test("Agent Customs is a labelled, allowed partner tool with its own rules", asy
   // Asked only on request, with only the freelancer's URL, and never as a guarantee.
   assert.ok(front.instructions.includes(`If asked whether a freelancer's site is safe, offer ${TOOL}.`));
   assert.ok(front.instructions.includes("After its card, send only that freelancer's network URL."));
-  assert.ok(front.instructions.includes("Its verdict is Agent Customs', not a guarantee."));
+  assert.ok(front.instructions.includes("Its verdict is Agent Customs', not a guarantee; its link is https://montbaga.github.io/agent-customs/."));
 });
 
 test("Agent Customs is not a freelancer, so it is never asked for a quote", async () => {
